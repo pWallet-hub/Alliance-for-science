@@ -4,7 +4,7 @@ import './Home.css';
 import aboutimage from '../../assets/image/bd-image.jpg';
 import heroBg from '../../assets/image/alliance-image-bg.jpg';
 import audience from '../../assets/image/Audience.jpg';
-import contactPerson from '../../assets/image/pacifique-ask-image.jpg';
+import contactPerson from '../../assets/image/Dr.Giles-Oldroyd-holding-BT-Cassava&Non-bt-Cassava.png';
 import { FaBowlFood, FaChevronRight, FaPlay, FaQuoteLeft, FaLeaf } from "react-icons/fa6";
 import { MdOutlineScience } from "react-icons/md";
 import { GrDocumentText } from "react-icons/gr";
@@ -63,22 +63,65 @@ function Wheat({ className = '' }) {
   );
 }
 
-/* Rotated rubber-stamp badge that sits on the hero wave */
-function Stamp() {
+/* Pale line-art for the Events section: science communication + documentation (leaf branch, microscope, DNA, notebook & pen, camera, microphone) */
+function SciBranch({ className = '' }) {
+  const leaf = (x, y, a, s = 1) => (
+    <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}>
+      <path d="M0 0C10 -14 38 -14 50 0C38 14 10 14 0 0Z" /><path d="M4 0H46" /><path d="M16 0L26 -7M16 0L26 7M28 0L36 -6M28 0L36 6" />
+    </g>
+  );
   return (
-    <svg className="hero-stamp" viewBox="0 0 300 200" aria-hidden="true">
-      <defs>
-        <path id="arcTop" d="M60 100C80 40 220 40 240 100" />
-        <path id="arcBottom" d="M52 112C80 176 220 176 248 112" />
-      </defs>
-      <g transform="rotate(-12 150 100)">
-        <rect x="8" y="26" width="284" height="148" rx="10" fill="var(--g-accent)" />
-        <ellipse cx="150" cy="100" rx="128" ry="60" fill="none" stroke="#fff" strokeWidth="3" strokeDasharray="2 5" />
-        <text fontSize="21" fontWeight="800" fill="#fff" letterSpacing="3"><textPath href="#arcTop" startOffset="50%" textAnchor="middle">EVIDENCE-BASED</textPath></text>
-        <rect x="26" y="78" width="248" height="46" rx="6" fill="#fff" />
-        <text x="150" y="114" textAnchor="middle" fontSize="38" fontWeight="800" fill="var(--g-primary)" letterSpacing="3">SCIENCE</text>
-        <text fontSize="21" fontWeight="800" fill="#fff" letterSpacing="3"><textPath href="#arcBottom" startOffset="50%" textAnchor="middle">RWANDA · 100%</textPath></text>
-      </g>
+    <svg className={`sci-doodle ${className}`} viewBox="0 0 300 170" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M296 166L112 72" />
+      {leaf(250, 142, 250)}{leaf(250, 142, 165)}
+      {leaf(208, 120, 252, .95)}{leaf(208, 120, 163, .95)}
+      {leaf(166, 98, 254, .9)}{leaf(166, 98, 161, .9)}
+      {leaf(124, 77, 256, .85)}{leaf(124, 77, 159, .85)}
+      {leaf(112, 72, 205, .9)}
+    </svg>
+  );
+}
+function SciMicroscope({ className = '' }) {
+  return (
+    <svg className={`sci-doodle ${className}`} viewBox="0 0 120 140" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M22 128H98" /><path d="M38 128c-18 0-28-14-28-30 0-18 12-32 30-36" />
+      <rect x="48" y="14" width="18" height="52" rx="5" transform="rotate(-18 57 40)" />
+      <path d="M40 70l10 -4" /><rect x="40" y="70" width="12" height="16" rx="3" transform="rotate(-18 46 78)" />
+      <path d="M62 100H100" /><path d="M80 100V118" /><path d="M54 52l-8-3" />
+    </svg>
+  );
+}
+function SciDNA({ className = '' }) {
+  return (
+    <svg className={`sci-doodle ${className}`} viewBox="0 0 60 140" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+      <path d="M12 4C52 24 52 44 30 70S8 116 48 136" /><path d="M48 4C8 24 8 44 30 70S52 116 12 136" />
+      <path d="M21 17H39M18 31H42M24 47H36M24 93H36M18 109H42M21 123H39" />
+    </svg>
+  );
+}
+function SciNotebook({ className = '' }) {
+  return (
+    <svg className={`sci-doodle ${className}`} viewBox="0 0 130 140" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="14" y="10" width="76" height="108" rx="8" />
+      <circle cx="14" cy="32" r="4" /><circle cx="14" cy="58" r="4" /><circle cx="14" cy="84" r="4" />
+      <path d="M36 38H76M36 56H76M36 74H62" />
+      <path d="M96 112L112 58L121 62L105 116L95 121Z" /><path d="M110 63L119 66" />
+    </svg>
+  );
+}
+function SciCamera({ className = '' }) {
+  return (
+    <svg className={`sci-doodle ${className}`} viewBox="0 0 120 100" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="8" y="26" width="104" height="64" rx="10" /><path d="M38 26L46 12H74L82 26" />
+      <circle cx="60" cy="58" r="21" /><circle cx="60" cy="58" r="10" /><circle cx="97" cy="41" r="3" />
+    </svg>
+  );
+}
+function SciMic({ className = '' }) {
+  return (
+    <svg className={`sci-doodle ${className}`} viewBox="0 0 60 120" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="20" y="6" width="20" height="46" rx="10" /><path d="M10 40C10 62 18 74 30 74S50 62 50 40" />
+      <path d="M30 74V100M16 104H44" /><path d="M20 20H28M20 30H28" />
     </svg>
   );
 }
@@ -105,6 +148,13 @@ function Home() {
   const [slide, setSlide] = useState(0);
   const [heroSlide, setHeroSlide] = useState(0);
   const [galIdx, setGalIdx] = useState(0);
+
+  /* While the home page is shown, tell the footer to slide up under the contact card (see Footer.css) */
+  useEffect(() => {
+    document.body.classList.add('cta-overlap-page');
+    return () => document.body.classList.remove('cta-overlap-page');
+  }, []);
+
   const galleryImgs = [
     { src: aboutimage, alt: 'Participants at an Alliance for Science Rwanda event', title: 'Connecting communities and science' },
     { src: award, alt: 'Award presentation at an Alliance for Science event', title: 'Recognizing science communication', play: true },
@@ -132,39 +182,11 @@ function Home() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-  const [contactStatus, setContactStatus] = useState('');
-  const [contactSending, setContactSending] = useState(false);
 
   useEffect(() => {
     const t = setTimeout(() => setHeroLoaded(true), 80);
     return () => clearTimeout(t);
   }, []);
-
-  async function handleContactSubmit(event) {
-    event.preventDefault();
-    setContactSending(true);
-    setContactStatus('');
-    try {
-      const form = event.currentTarget;
-      const response = await fetch('https://formsubmit.co/ajax/n.agape@afs-rwanda.org', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      const result = await response.json();
-      const accepted = result.result === 'success' || result.success === true || result.success === 'true';
-      if (!response.ok || !accepted) throw new Error(result.message || 'The email service did not accept the message.');
-      form.reset();
-      setContactStatus('Message sent. Thank you for contacting us.');
-    } catch (error) {
-      const detail = error instanceof TypeError
-        ? 'The email service could not be reached. Check your connection and try again.'
-        : error.message;
-      setContactStatus(`Message could not be sent: ${detail} You can also email n.agape@afs-rwanda.org.`);
-    } finally {
-      setContactSending(false);
-    }
-  }
 
   const realEvents = [
     { month: 'NOV', year: '2026', img: stlouis, title: 'St Louis & Donald Danforth Plant Science Center field visit Nemba', location: 'Bugesera, Eastern Province · Field Site', category: 'Capacity Building' },
@@ -231,55 +253,64 @@ function Home() {
         </div>
         <div className="home-hero__wave">
           <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
-            <path d="M0,150C70,70 190,20 300,50C390,75 440,150 540,185C640,215 740,150 880,95C1020,40 1160,20 1290,40C1360,50 1410,66 1440,80L1440,221L0,221Z" fill="#F4F9FE" />
+            <path d="M0,150C70,70 190,20 300,50C390,75 440,150 540,185C640,215 740,150 880,95C1020,40 1160,20 1290,40C1360,50 1410,66 1440,80L1440,221L0,221Z" fill="#fff" />
           </svg>
           <Bubble className="doodle-bubble" /><Sprig className="doodle-sprig" />
-          <Stamp />
         </div>
       </section>
 
       {/* 2. PARTNERS STRIP */}
       <Section className="partners-strip" id="partners">
         <p className="strip-caption">Trusted Collaborators across Rwanda’s science, agriculture and media sectors</p>
-        <div className="partner-grid">
-          {partners.map((p, i) => (
-            <a href={p.url} target="_blank" rel="noopener noreferrer" className="partner-card" key={i}>
-              <img src={p.src} alt={p.alt} />
-            </a>
-          ))}
+        <div className="partner-marquee">
+          <div className="partner-track">
+            {[0, 1].map(g => (
+              <div className="partner-group" key={g} aria-hidden={g === 1 ? 'true' : undefined}>
+                {[...partners, ...partners, ...partners].map((p, i) => (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="partner-card" key={i} tabIndex={g === 1 ? -1 : undefined}>
+                    <img src={p.src} alt={g === 1 ? '' : p.alt} />
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 
       {/* 3. ABOUT */}
       <Section className="about-section">
         <Sprig className="doodle-sprig-2" />
-        <div className="about-grid">
-          <div className="about-photo" style={{ '--img': `url(${award})` }}><img src={award} alt="Alliance for Science Rwanda award event" loading="lazy" /></div>
+        <div className="about-wrap">
+          <span className="eyebrow-leaf about-eyebrow"><FaLeaf /> About Our Organisation</span>
 
-          <div className="about-text">
-            <span className="eyebrow-leaf"><FaLeaf /> About Our Organisation</span>
-            <h2>Bringing evidence-based insights to agricultural science</h2>
-            <p className="about-para">
-              Alliance for Science Rwanda works alongside the Rwanda Agriculture Board (RAB), following biotech crops from laboratory research through confined field trials — experiencing first-hand how each new agricultural technology is developed and tested. From that direct research and field experience, we build public communication, advocacy, and documentation for every new release, grounded in the regulatory conditions set by REMA and the inspection and certification standards enforced by RICA.
-            </p>
-            <div className="meters">
-              {meters.map((m, i) => (
-                <div className="meter" key={i}>
-                  <div className="meter-line"><div className="meter-fill" style={{ '--w': `${m.value}%` }} /></div>
-                  <div className="meter-meta"><span>{m.label}</span><strong>{m.value}%</strong></div>
-                </div>
-              ))}
+          <div className="about-grid">
+            <div className="about-photo" style={{ '--img': `url(${award})` }}><img src={award} alt="Alliance for Science Rwanda award event" loading="lazy" /></div>
+
+            <div className="about-text">
+              <h2>Bringing evidence-based insights to agricultural science</h2>
+              <p className="about-para">
+                Alliance for Science Rwanda works alongside the Government of Rwanda through institutions such as RAB and REMA, as well as other public and private-sector partners and international science-focused organizations. Together, they promote agricultural innovation, biotechnology, and technologies that strengthen food security and climate resilience. The organization supports science communication and advocacy to raise awareness of agricultural innovations and their potential benefits.
+              </p>
+              <div className="meters">
+                {meters.map((m, i) => (
+                  <div className="meter" key={i}>
+                    <div className="meter-line"><div className="meter-fill" style={{ '--w': `${m.value}%` }} /></div>
+                    <div className="meter-meta"><span>{m.label}</span><strong>{m.value}%</strong></div>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="about-actions">
-              <Link to="/activities" className="btn-solid">Explore Our Work <ArrowUpRight size={16} /></Link>
-              <a href="tel:+250788667469" className="about-contact">
-                <span className="round-icon"><FiPhoneCall /></span>
-                <div><small>Phone:</small><strong>+250 788 667 469</strong></div>
-              </a>
-            </div>
+
+            <div className="about-photo" style={{ '--img': `url(${aboutimage})` }}><img src={aboutimage} alt="Participants at an Alliance for Science Rwanda event" loading="lazy" /></div>
           </div>
 
-          <div className="about-photo" style={{ '--img': `url(${aboutimage})` }}><img src={aboutimage} alt="Participants at an Alliance for Science Rwanda event" loading="lazy" /></div>
+          <div className="about-actions">
+            <Link to="/activities" className="btn-solid">Explore Our Work <ArrowUpRight size={16} /></Link>
+            <a href="tel:+250788667469" className="about-contact">
+              <span className="round-icon"><FiPhoneCall /></span>
+              <div><small>Phone:</small><strong>+250 788 667 469</strong></div>
+            </a>
+          </div>
         </div>
       </Section>
 
@@ -352,7 +383,7 @@ function Home() {
       <Section className="feature-banner">
         <img className="feature-bg" src={biocapLaunch} alt="Alliance for Science Rwanda team at a research and field event" loading="lazy" />
         <svg className="feature-torn" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,0 H1440 V40 L1440,40 L1435.2,45.2 L1420.8,24.8 L1404.3,31.8 L1378.4,28.2 L1364.0,43.4 L1339.4,28.3 L1314.7,61.2 L1298.1,25.6 L1291.7,39.1 L1286.4,48.5 L1266.9,54.5 L1251.1,41.7 L1237.2,28.2 L1213.2,30.8 L1203.4,30.4 L1192.2,26.6 L1178.0,36.3 L1171.0,41.9 L1155.2,29.7 L1146.8,40.2 L1121.5,38.0 L1113.2,47.0 L1103.8,22.6 L1089.5,37.9 L1080.2,48.9 L1064.2,43.1 L1048.0,22.3 L1032.4,25.8 L1026.8,50.0 L1016.6,61.7 L1000.7,24.2 L992.7,21.1 L983.9,38.0 L976.2,47.6 L952.3,64.6 L940.5,43.0 L930.2,20.4 L916.1,24.6 L910.6,38.2 L895.7,23.4 L873.7,29.9 L847.9,56.3 L834.5,20.8 L816.2,48.4 L795.4,19.3 L776.9,48.7 L754.3,44.7 L742.2,50.8 L716.4,42.3 L707.4,20.9 L687.0,29.2 L666.5,20.7 L644.9,44.9 L628.6,27.0 L615.9,22.3 L597.4,21.4 L589.3,18.7 L573.4,42.7 L552.7,40.4 L537.9,20.1 L522.9,49.4 L510.0,55.1 L493.8,59.2 L485.4,47.4 L470.3,41.6 L445.3,25.6 L427.3,22.3 L410.4,26.1 L399.5,47.6 L389.6,29.5 L379.7,45.6 L366.0,48.1 L342.5,25.7 L327.0,26.4 L319.3,36.8 L301.5,18.8 L282.5,40.0 L263.9,31.2 L244.2,48.2 L228.8,40.8 L222.2,41.9 L210.0,24.8 L184.4,46.2 L169.0,30.9 L149.3,40.2 L124.9,46.9 L109.5,24.1 L96.7,23.9 L77.4,24.0 L63.6,24.2 L38.1,23.9 L28.4,20.4 L11.8,41.9 L6.0,41.0 L0,49.3 Z" fill="#F4F9FE" />
+          <path d="M0,0 H1440 V40 L1440,40 L1435.2,45.2 L1420.8,24.8 L1404.3,31.8 L1378.4,28.2 L1364.0,43.4 L1339.4,28.3 L1314.7,61.2 L1298.1,25.6 L1291.7,39.1 L1286.4,48.5 L1266.9,54.5 L1251.1,41.7 L1237.2,28.2 L1213.2,30.8 L1203.4,30.4 L1192.2,26.6 L1178.0,36.3 L1171.0,41.9 L1155.2,29.7 L1146.8,40.2 L1121.5,38.0 L1113.2,47.0 L1103.8,22.6 L1089.5,37.9 L1080.2,48.9 L1064.2,43.1 L1048.0,22.3 L1032.4,25.8 L1026.8,50.0 L1016.6,61.7 L1000.7,24.2 L992.7,21.1 L983.9,38.0 L976.2,47.6 L952.3,64.6 L940.5,43.0 L930.2,20.4 L916.1,24.6 L910.6,38.2 L895.7,23.4 L873.7,29.9 L847.9,56.3 L834.5,20.8 L816.2,48.4 L795.4,19.3 L776.9,48.7 L754.3,44.7 L742.2,50.8 L716.4,42.3 L707.4,20.9 L687.0,29.2 L666.5,20.7 L644.9,44.9 L628.6,27.0 L615.9,22.3 L597.4,21.4 L589.3,18.7 L573.4,42.7 L552.7,40.4 L537.9,20.1 L522.9,49.4 L510.0,55.1 L493.8,59.2 L485.4,47.4 L470.3,41.6 L445.3,25.6 L427.3,22.3 L410.4,26.1 L399.5,47.6 L389.6,29.5 L379.7,45.6 L366.0,48.1 L342.5,25.7 L327.0,26.4 L319.3,36.8 L301.5,18.8 L282.5,40.0 L263.9,31.2 L244.2,48.2 L228.8,40.8 L222.2,41.9 L210.0,24.8 L184.4,46.2 L169.0,30.9 L149.3,40.2 L124.9,46.9 L109.5,24.1 L96.7,23.9 L77.4,24.0 L63.6,24.2 L38.1,23.9 L28.4,20.4 L11.8,41.9 L6.0,41.0 L0,49.3 Z" fill="#fff" />
         </svg>
         <div className="feature-inner">
           <div className="feature-card">
@@ -454,6 +485,12 @@ function Home() {
 
       {/* 10. EVENTS (blog-style cards) */}
       <Section className="events-section" id="events">
+        <SciBranch className="sci-branch" />
+        <SciMic className="sci-mic" />
+        <SciDNA className="sci-dna" />
+        <SciNotebook className="sci-notebook" />
+        <SciMicroscope className="sci-micro" />
+        <SciCamera className="sci-camera" />
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Upcoming Gatherings</span>
@@ -476,31 +513,28 @@ function Home() {
         </div>
       </Section>
 
-      {/* 11. CONTACT CTA */}
+      {/* 11. QUOTE CTA (straddles the page and the footer) */}
       <Section className="cta-section" id="contact">
         <div className="container">
           <div className="cta-panel">
             <div className="cta-bg" aria-hidden="true">
+              <img className="cta-bg-photo" src={audience} alt="" loading="lazy" />
+              <div className="cta-bg-tint" />
               <Wheat className="doodle-wheat" />
             </div>
             <Sprig className="doodle-sprig-cta" />
 
             <div className="cta-content">
-              <span className="cta-eyebrow"><FaLeaf /> Contact Us</span>
-              <h2>Get in touch with our team for more information</h2>
-              <form className="cta-form" onSubmit={handleContactSubmit}>
-                <input type="hidden" name="_subject" value="New message from the AfS Rwanda website" />
-                <input type="hidden" name="_template" value="table" />
-                <div className="form-row">
-                  <input type="text" name="name" placeholder="Your Name" required />
-                  <input type="email" name="email" placeholder="Email Address" required />
-                </div>
-                <textarea name="message" placeholder="Write Message..." rows="2" required />
-                <button type="submit" className="cta-btn" disabled={contactSending}>
-                  {contactSending ? 'Sending...' : 'Contact Us Today'} <ArrowUpRight size={16} />
-                </button>
-                <p role="status" aria-live="polite" className="form-status">{contactStatus}</p>
-              </form>
+              <span className="cta-eyebrow"><FaLeaf /> Our Voice</span>
+              <FaQuoteLeft className="cta-quote-mark" />
+              <blockquote className="cta-quote">
+                <p>Science communication turns evidence into trust, and trust into food security for every smallholder farmer in Rwanda.</p>
+              </blockquote>
+              <div className="cta-author">
+                <strong>Alliance for Science Rwanda</strong>
+                <small>Science communication · Rwanda</small>
+              </div>
+              <a href="mailto:n.agape@afs-rwanda.org" className="cta-btn">Contact Us Today <ArrowUpRight size={16} /></a>
             </div>
 
             <img className="cta-person" src={contactPerson} alt="Speaker at an Alliance for Science Rwanda session" loading="lazy" />

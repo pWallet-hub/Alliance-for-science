@@ -50,7 +50,7 @@ function SprigDoodle({ className = '' }) {
   );
 }
 
-/* Round rubber-stamp badge (like the "Natural 100%" seal) */
+/* Round rubber-stamp badge */
 function SealBadge({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 200 200" aria-hidden="true">
@@ -67,10 +67,11 @@ function SealBadge({ className = '' }) {
   );
 }
 
-/* Section wrapper: fades in once when scrolled into view */
+/* Section wrapper: enforces exact 65px left/right gutter inline so external page CSS cannot override it */
 function Reveal({ className = '', id, children }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -80,7 +81,22 @@ function Reveal({ className = '', id, children }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <section ref={ref} id={id} className={`about-reveal ${className} ${visible ? 'section-visible' : ''}`}>{children}</section>;
+
+  return (
+    <section
+      ref={ref}
+      id={id}
+      className={`about-reveal ${className} ${visible ? 'section-visible' : ''}`}
+      style={{
+        width: 'calc(100% - (var(--page-gutter) * 2))',
+        maxWidth: 'calc(100% - (var(--page-gutter) * 2))',
+        marginLeft: 'var(--page-gutter)',
+        marginRight: 'var(--page-gutter)',
+      }}
+    >
+      {children}
+    </section>
+  );
 }
 
 /* Small award card reused in the intro and the "why" sections */
@@ -179,8 +195,16 @@ function About() {
   return (
     <div className='about-root'>
 
-      {/* ── HERO SECTION ── */}
-      <section className='about-hero'>
+      {/* ── HERO SECTION (10px left/right gutter) ── */}
+      <section
+        className='about-hero'
+        style={{
+          width: 'calc(100% - (var(--hero-gutter) * 2))',
+          maxWidth: 'calc(100% - (var(--hero-gutter) * 2))',
+          marginLeft: 'var(--hero-gutter)',
+          marginRight: 'var(--hero-gutter)',
+        }}
+      >
         <div className='about-hero__bg'>
           <img src={aboutBg} alt="Alliance for Science Rwanda background" />
         </div>
@@ -205,9 +229,31 @@ function About() {
         </div>
       </section>
 
-      {/* ── 1. INTRO: photo with seal + award card, text, two features ── */}
+      {/* ── 1. INTRO: L-cutout photo + aligned award card, text, two features ── */}
       <Reveal className='about-intro'>
         <div className='about-intro-media'>
+          <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+            <defs>
+              <clipPath id="introPhotoCutout" clipPathUnits="objectBoundingBox">
+                <path d="
+                  M 0,0.22
+                  Q 0,0 0.28,0
+                  L 0.94,0
+                  Q 1,0 1,0.05
+                  L 1,0.56
+                  Q 1,0.61 0.94,0.61
+                  L 0.43,0.61
+                  Q 0.37,0.61 0.37,0.66
+                  L 0.37,0.95
+                  Q 0.37,1 0.31,1
+                  L 0.06,1
+                  Q 0,1 0,0.95
+                  Z
+                " />
+              </clipPath>
+            </defs>
+          </svg>
+
           <div className='about-intro-photo'>
             <img src={audience} alt="Audience engagement" loading="lazy" />
           </div>
@@ -477,7 +523,7 @@ function About() {
         </div>
       </Reveal>
 
-      {/* ── 8. CALL TO ACTION BANNER ── */}
+      {/* ── 8. CTA BANNER ── */}
       <Reveal className='about-banner-section'>
         <div className='about-banner'>
           <img

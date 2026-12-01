@@ -21,6 +21,13 @@
 .footer a { text-decoration: none; color: inherit; }
 .footer ul { list-style: none; margin: 0; padding: 0; }
 
+/* ── HOME PAGE ONLY: the contact card straddles page and footer ──
+   Home.jsx adds the class "cta-overlap-page" to <body> while the home page is shown.
+   The footer is pulled up under the lower part of the card, and its content is
+   pushed down so nothing sits behind the card. --cta-overlap is set in Home.css. */
+body.cta-overlap-page .footer { margin-top: calc(var(--cta-overlap, 130px) * -1); }
+body.cta-overlap-page .footer-container { padding-top: calc(var(--cta-overlap, 130px) + 64px); }
+
 /* ── Grid ── */
 .footer-container {
   max-width: 1200px;
