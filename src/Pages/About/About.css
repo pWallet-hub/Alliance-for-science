@@ -21,11 +21,11 @@
   --mv-card-top:    #1D4A78;
   --mv-card-bottom: #153A60;
   --mv-card-border: rgba(143, 199, 240, 0.30);
-  --mv-text:        #E3EEF9;   /* high-contrast body text on card */
+  --mv-text:        #E3EEF9;
 
-  /* Fonts (single source of truth) */
+  /* Fonts */
   --font-sans:  'Poppins', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Poppins', system-ui, -apple-system, sans-serif;   /* headings also Poppins */
+  --font-serif: 'Poppins', system-ui, -apple-system, sans-serif;
 
   --radius-lg: 16px;
   --radius-md: 12px;
@@ -33,13 +33,15 @@
   --shadow-md: 0 12px 32px rgba(12, 80, 136, 0.12);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Left/right margin for the whole page (change once, applies everywhere) */
-  --page-gutter: 10px;
+  /* Global left/right margin for EVERY section except the hero */
+  --page-gutter: 65px;
+  /* Left/right margin for the hero only */
+  --hero-gutter: 10px;
 
-  /* Type scale for body-level text */
-  --fs-p:     18px;   /* paragraphs */
-  --fs-title: 22px;   /* titles */
-  --fs-head:  18px;   /* card headings */
+  /* Type scale */
+  --fs-p:     18px;
+  --fs-title: 22px;
+  --fs-head:  18px;
 }
 
 *, *::before, *::after {
@@ -53,28 +55,64 @@
   background-color: var(--g-bg);
   color: var(--g-text);
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
   overflow-x: hidden;
 }
 
-/* Make every text element use the page font (overrides global h/p/button rules) */
 :where(.about-root) h1,
 :where(.about-root) h2,
 :where(.about-root) h3,
 :where(.about-root) p,
 :where(.about-root) span,
 :where(.about-root) button {
-  font-family: inherit;   /* low specificity, so the serif title classes still win */
+  font-family: inherit;
 }
 
-/* ── HERO SECTION: inset by the page gutter, centered text, line-art leaves ── */
+/* ── GLOBAL 65px LEFT & RIGHT MARGIN ON EVERY SECTION EXCEPT HERO ── */
+.main-content .about-root > section:not(.about-hero),
+.about-root > section:not(.about-hero) {
+  display: block;
+  width: calc(100% - (var(--page-gutter) * 2)) !important;
+  max-width: calc(100% - (var(--page-gutter) * 2)) !important;
+  margin-left: var(--page-gutter) !important;
+  margin-right: var(--page-gutter) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Keep grid display on sections that use CSS Grid directly */
+.main-content .about-root > section.about-intro,
+.about-root > section.about-intro,
+.main-content .about-root > section.about-strip,
+.about-root > section.about-strip {
+  display: grid !important;
+}
+
+/* Colored sections keep internal padding & rounded corners inside the 65px margin */
+.main-content .about-root > section.about-why,
+.about-root > section.about-why,
+.main-content .about-root > section.about-mv-section,
+.about-root > section.about-mv-section {
+  padding-left: 44px !important;
+  padding-right: 44px !important;
+  border-radius: 24px;
+}
+
+/* ── HERO SECTION: uses --hero-gutter (10px) ── */
+.main-content .about-root > section.about-hero,
 .about-hero {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: clamp(560px, 68vh, 700px);
-  margin: 0 var(--page-gutter);
-  padding: 130px 24px clamp(80px, 10vh, 120px);
+  width: calc(100% - (var(--hero-gutter) * 2)) !important;
+  max-width: calc(100% - (var(--hero-gutter) * 2)) !important;
+  margin: 0 var(--hero-gutter) !important;
+  padding: 130px 24px clamp(80px, 10vh, 120px) !important;
   border-radius: 0 0 16px 16px;
   text-align: center;
   color: var(--g-white);
@@ -94,7 +132,6 @@
   object-fit: cover;
 }
 
-/* SAME overlay as before: same gradient, same opacity / transparency */
 .about-hero__bg::after {
   content: '';
   position: absolute;
@@ -107,7 +144,6 @@
   );
 }
 
-/* Line-art leaf + sprig */
 .about-doodle {
   position: absolute;
   z-index: 1;
@@ -141,8 +177,6 @@
   color: var(--g-white);
   font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
   margin-bottom: 4px;
 }
 .about-hero-sep { color: var(--g-sky); font-size: 17px; }
@@ -194,16 +228,24 @@
 }
 
 @media (max-width: 1024px) {
-  .about-hero { min-height: clamp(500px, 68vh, 660px); padding: 120px 24px 100px; }
+  .main-content .about-root > section.about-hero,
+  .about-hero {
+    min-height: clamp(500px, 68vh, 660px);
+    padding: 120px 24px 100px !important;
+  }
 }
 
 @media (max-width: 640px) {
-  .about-hero { padding: 110px 16px 100px; min-height: clamp(500px, 75svh, 620px); }
+  .main-content .about-root > section.about-hero,
+  .about-hero {
+    padding: 110px 16px 100px !important;
+    min-height: clamp(500px, 75svh, 620px);
+  }
   .about-hero-title { font-size: clamp(30px, 8vw, 42px); }
   .about-doodle--right { display: none; }
 }
 
-/* ── REVEAL ANIMATIONS (every section below the hero) ── */
+/* ── REVEAL ANIMATIONS ── */
 .about-reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -296,7 +338,7 @@
 .about-check-list svg { flex-shrink: 0; margin-top: 3px; color: var(--g-primary); }
 .about-check-list span { font-size: 14px; line-height: 1.7; color: var(--g-text); }
 
-/* Award card (sky blue, like the yellow card in the reference) */
+/* Award card */
 .about-award {
   background: var(--g-sky);
   border-radius: 18px;
@@ -315,32 +357,65 @@
 
 /* ── 1. INTRO ── */
 .about-intro {
-  max-width: none;
-  margin: 80px 0 70px;
-  padding: 0 var(--page-gutter);
+  margin-top: 80px;
+  margin-bottom: 70px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 70px;
-  align-items: center;
+  align-items: start;
 }
-.about-intro-media { position: relative; padding: 0 0 36px 0; }
+
+.about-intro-media {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 0;
+}
+
 .about-intro-photo {
-  width: 88%;
+  width: 100%;
+  max-width: 460px;
   aspect-ratio: 5 / 6;
-  border-radius: 20px;
+  clip-path: url(#introPhotoCutout);
+  -webkit-clip-path: url(#introPhotoCutout);
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid var(--g-border);
-  box-shadow: var(--shadow-md);
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 12px 28px rgba(12, 80, 136, 0.14));
 }
-.about-intro-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.about-intro-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .about-seal {
-  position: absolute;
-  top: -26px;
-  left: -26px;
-  width: clamp(96px, 11vw, 130px);
-  filter: drop-shadow(0 8px 14px rgba(8, 58, 99, .25));
+  display: none;
 }
-.about-award--intro { position: absolute; right: 0; bottom: 0; width: min(280px, 58%); }
+
+.about-award--intro {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 60%;
+  min-height: 36.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 22px;
+  background: var(--g-sky);
+  border: none;
+  border-radius: 26px;
+  box-shadow: var(--shadow-sm);
+  z-index: 3;
+}
+
+.about-award--intro .about-award-head {
+  margin-bottom: 10px;
+}
 
 .about-intro-features { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 30px; }
 .about-feature-icon {
@@ -355,7 +430,10 @@
 .about-feature p { font-size: 13px; line-height: 1.7; color: var(--g-muted); }
 
 /* ── 2. PARTNERS ── */
-.about-partners { text-align: center; padding: 0 var(--page-gutter); margin-bottom: 80px; }
+.about-partners {
+  text-align: center;
+  margin-bottom: 80px;
+}
 .about-partners-caption {
   max-width: 640px;
   margin: 0 auto 30px;
@@ -374,10 +452,13 @@
 .about-partner img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 
 /* ── 3. WHY CHOOSE US (light band) ── */
-.about-why { background: var(--g-border-soft); padding: 80px var(--page-gutter) 0; overflow: hidden; }
+.about-why {
+  background: var(--g-border-soft);
+  padding-top: 80px;
+  padding-bottom: 0;
+  overflow: hidden;
+}
 .about-why-grid {
-  max-width: none;
-  margin: 0;
   display: grid;
   grid-template-columns: 1fr 1.05fr 0.9fr;
   gap: 40px;
@@ -438,7 +519,9 @@
   font-family: var(--font-sans);
   background: linear-gradient(180deg, #0C5088 0%, #0A4373 100%);
   color: var(--g-white);
-  padding: 56px var(--page-gutter);
+  margin-top: 70px;
+  padding-top: 56px;
+  padding-bottom: 56px;
 }
 
 .about-mv-container {
@@ -492,7 +575,7 @@
   flex-direction: column;
   padding: 26px 28px;
   border-radius: 18px;
-  background: #072E52;   /* dark card (unchanged) */
+  background: #072E52;
   border: 1px solid rgba(190, 224, 252, 0.45);
   box-shadow: 0 16px 36px rgba(2, 16, 34, 0.45);
   overflow: hidden;
@@ -502,7 +585,6 @@
     box-shadow 0.3s var(--ease-smooth);
 }
 
-/* accent bar on top of each card */
 .about-mv-card::before {
   content: '';
   position: absolute;
@@ -561,22 +643,55 @@
 }
 
 .about-mv-section .about-mv-card .about-mv-card-text {
-  font-family: var(--font-sans);   /* same as story paragraph */
+  font-family: var(--font-sans);
   font-size: var(--fs-p);
   font-weight: 400;
   line-height: 1.5;
-  color: var(--g-sky);             /* #BEE0FC, matched to the reference card */
+  color: var(--g-sky);
   opacity: 1;
   text-align: justify;
   text-justify: inter-word;
   hyphens: auto;
 }
 
+/* ── 4. GALLERY ── */
+.about-gallery {
+  position: relative;
+  margin-top: 90px;
+  margin-bottom: 70px;
+  overflow: hidden;
+}
+.about-gal-doodle { position: absolute; color: #cddbe7; pointer-events: none; }
+.about-gal-doodle--left { left: 2%; top: 0; width: 110px; }
+.about-gal-doodle--right { right: 2%; top: 10px; width: 150px; }
+.about-gallery-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: start; }
+.about-gallery-item { margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; border: 1px solid var(--g-border); box-shadow: var(--shadow-sm); background: var(--g-border-soft); }
+.about-gallery-item:nth-child(even) { margin-top: 28px; }
+.about-gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-smooth); }
+.about-gallery-item:hover img { transform: scale(1.05); }
+
+/* ── 5. STATS (dashed box) ── */
+.about-stats-section {
+  margin-bottom: 20px;
+}
+.about-stats-box {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 2px dashed var(--g-muted-2);
+  border-radius: 16px;
+  padding: 30px 10px;
+  background: var(--g-white);
+}
+.about-stat { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 6px 12px; }
+.about-stat + .about-stat { border-left: 2px dashed var(--g-border); }
+.about-stat-icon { color: var(--g-primary); display: grid; place-items: center; flex-shrink: 0; }
+.about-stat strong { display: block; font-size: 30px; font-weight: 700; line-height: 1; color: var(--g-text); margin-bottom: 4px; }
+.about-stat small { font-size: 16px; line-height: 1.4; color: var(--g-muted); }
+
 /* ── GOALS & TIMELINE ── */
 .about-goals-section {
-  max-width: none;
-  margin: 90px 0;
-  padding: 0 var(--page-gutter);
+  margin-top: 90px;
+  margin-bottom: 90px;
 }
 
 .about-goals-header {
@@ -598,7 +713,6 @@
   background: var(--g-white);
 }
 
-/* Horizontal Timeline Track */
 .goals-timeline-track {
   display: flex;
   align-items: center;
@@ -670,7 +784,6 @@
   color: var(--g-muted);
 }
 
-/* Goal Card Boxes */
 .goal-card-box {
   width: 308px;
   background: var(--g-white);
@@ -706,7 +819,6 @@
   line-height: 1.6;
 }
 
-/* Arrows */
 .goal-card-arrow {
   position: absolute;
   left: 50%;
@@ -729,7 +841,6 @@
   border-bottom: 8px solid var(--g-white);
 }
 
-/* Target Circle */
 .goal-target-item {
   flex: 0 0 auto;
 }
@@ -762,35 +873,10 @@
   margin-top: 8px;
 }
 
-/* ── 4. GALLERY ── */
-.about-gallery { position: relative; padding: 0 var(--page-gutter); margin: 90px 0 70px; overflow: hidden; }
-.about-gal-doodle { position: absolute; color: #cddbe7; pointer-events: none; }
-.about-gal-doodle--left { left: 2%; top: 0; width: 110px; }
-.about-gal-doodle--right { right: 2%; top: 10px; width: 150px; }
-.about-gallery-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: start; }
-.about-gallery-item { margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; border: 1px solid var(--g-border); box-shadow: var(--shadow-sm); background: var(--g-border-soft); }
-.about-gallery-item:nth-child(even) { margin-top: 28px; }
-.about-gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-smooth); }
-.about-gallery-item:hover img { transform: scale(1.05); }
-
-/* ── 5. STATS (dashed box) ── */
-.about-stats-section { max-width: none; margin: 0 0 20px; padding: 0 var(--page-gutter); }
-.about-stats-box {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border: 2px dashed var(--g-muted-2);
-  border-radius: 16px;
-  padding: 30px 10px;
-  background: var(--g-white);
-}
-.about-stat { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 6px 12px; }
-.about-stat + .about-stat { border-left: 2px dashed var(--g-border); }
-.about-stat-icon { color: var(--g-primary); display: grid; place-items: center; flex-shrink: 0; }
-.about-stat strong { display: block; font-size: 30px; font-weight: 700; line-height: 1; color: var(--g-text); margin-bottom: 4px; }
-.about-stat small { font-size: 16px; line-height: 1.4; color: var(--g-muted); }
-
 /* ── 6. TESTIMONIAL ── */
-.about-testi { max-width: none; margin: 0 0 90px; padding: 0 var(--page-gutter); }
+.about-testi {
+  margin-bottom: 90px;
+}
 .about-testi-wrap { display: grid; grid-template-columns: 40px 1fr 40px; gap: 16px; align-items: center; }
 .about-testi-arrow {
   width: 40px; height: 40px; border-radius: 50%;
@@ -843,7 +929,10 @@
 }
 
 /* ── 7. LATEST NEWS ── */
-.about-news { max-width: none; margin: 0 0 90px; padding: 0 var(--page-gutter); position: relative; }
+.about-news {
+  margin-bottom: 90px;
+  position: relative;
+}
 
 .about-news-head {
   display: flex;
@@ -877,9 +966,7 @@
 
 /* ── 8. CTA BANNER ── */
 .about-banner-section {
-  max-width: none;
-  margin: 0 0 70px;
-  padding: 0 var(--page-gutter);
+  margin-bottom: 70px;
 }
 
 .about-banner {
@@ -971,12 +1058,17 @@
 }
 
 /* ── 9. PHOTO STRIP ── */
-.about-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 0 var(--page-gutter); margin-bottom: 70px; }
+.about-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 70px;
+}
 .about-strip figure { margin: 0; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--g-border-soft); }
 .about-strip img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-smooth); }
 .about-strip figure:hover img { transform: scale(1.06); }
 
-/* ── JUSTIFIED TEXT: every paragraph on the page ── */
+/* ── JUSTIFIED TEXT ── */
 .about-root p {
   text-align: justify;
   text-justify: inter-word;
@@ -985,7 +1077,7 @@
 .about-root .about-hero-subtitle { text-align: justify; }
 .about-check-list span { text-align: justify; text-justify: inter-word; }
 
-/* ── TYPE SCALE: paragraphs 18px · titles 22px · heads 20px ── */
+/* ── TYPE SCALE ── */
 .about-root p,
 .about-root .about-hero-subtitle,
 .about-sec-sub,
@@ -1000,20 +1092,17 @@
   line-height: 1.7;
 }
 
-/* Keep gallery subtitle fully justified without centering the last line */
 .about-sec-sub {
   text-align: justify;
   text-justify: inter-word;
   text-align-last: left;
 }
 
-/* Keep intentionally centered captions centered */
 .about-partners-caption,
 .about-mv-section .about-mv-subtitle {
   text-align-last: center;
 }
 
-/* titles (22px) */
 .about-feature h3,
 .about-news-card h3,
 .goal-card-title {
@@ -1021,23 +1110,47 @@
   line-height: 1.3;
 }
 
-/* heads (20px) */
 .about-award strong {
   font-size: var(--fs-head);
   line-height: 1.3;
 }
 
-/* roomier boxes so the larger text fits */
 .goal-card-box { width: 300px; }
 .goal-card-title { letter-spacing: 0.03em; margin-bottom: 8px; }
 .goals-timeline-track { padding: 270px 0; }
-.about-award--intro { width: min(340px, 72%); }
 .about-award--why { width: 260px; }
+
+/* ── INTRO AWARD CARD TEXT ── */
+.about-root .about-award--intro strong {
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--g-deep);
+}
+
+.about-root .about-award--intro p {
+  text-align: left;
+  text-align-last: left;
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(8, 58, 99, 0.22);
+  color: var(--g-primary-dark);
+}
 
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
+  :root { --page-gutter: 32px; }
+
+  .main-content .about-root > section.about-why,
+  .about-root > section.about-why,
+  .main-content .about-root > section.about-mv-section,
+  .about-root > section.about-mv-section {
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+  }
+
   .about-intro { grid-template-columns: 1fr; gap: 50px; }
-  .about-intro-photo { width: 80%; max-width: 480px; }
   .about-why-grid { grid-template-columns: 1fr 1fr; }
   .about-why-person { grid-column: 1 / -1; max-width: 360px; margin: 0 auto; }
   .about-why-text { padding-bottom: 20px; }
@@ -1054,7 +1167,8 @@
   }
 
   .about-mv-section {
-    padding: 44px var(--page-gutter);
+    padding-top: 44px;
+    padding-bottom: 44px;
   }
 
   .about-mv-section .about-mv-card {
@@ -1112,9 +1226,40 @@
 }
 
 @media (max-width: 640px) {
+  :root { --page-gutter: 16px; }
+
+  .main-content .about-root > section.about-why,
+  .about-root > section.about-why,
+  .main-content .about-root > section.about-mv-section,
+  .about-root > section.about-mv-section {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+
   .about-why-grid { grid-template-columns: 1fr; }
   .about-why-photos { max-width: 360px; margin: 0 auto; }
   .about-intro-features { grid-template-columns: 1fr; }
+
+  .about-intro-media,
+  .about-intro-photo {
+    max-width: none;
+  }
+
+  .about-award--intro {
+    width: 60%;
+    padding: 14px 16px;
+    border-radius: 20px;
+  }
+
+  .about-root .about-award--intro strong {
+    font-size: 14px;
+  }
+
+  .about-root .about-award--intro p {
+    font-size: 12.5px;
+    padding-top: 8px;
+  }
+
   .about-stats-box { grid-template-columns: 1fr; }
   .about-stat + .about-stat { border-left: 0; border-top: 2px dashed var(--g-border); padding-top: 18px; }
   .about-gallery-row { gap: 12px; }
@@ -1143,6 +1288,6 @@
   font-family: var(--font-sans);
 }
 
-/* Hero title keeps its Plus Jakarta font (declared after the global Poppins rule) */
+/* Hero title keeps its Plus Jakarta font */
 .about-root .about-hero-title,
 .about-root .about-hero-subtitle { font-family: 'Plus Jakarta Sans', var(--font-sans); }
