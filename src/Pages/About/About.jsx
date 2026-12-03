@@ -293,11 +293,23 @@ function About() {
       <Reveal className='about-partners'>
         <p className='about-partners-caption'>Trusted Collaborators across Rwanda’s science, agriculture and media sectors</p>
         <div className='about-partner-row'>
-          {partners.map((p, i) => (
-            <a href={p.url} target="_blank" rel="noopener noreferrer" className='about-partner' key={i}>
-              <img src={p.src} alt={p.alt} />
-            </a>
-          ))}
+          <div className='about-partner-track'>
+            {Array.from({ length: 4 }, (_, groupIndex) => (
+              <div className='about-partner-group' key={groupIndex} aria-hidden={groupIndex > 0}>
+                {partners.map((p, i) => (
+                  groupIndex === 0 ? (
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" className='about-partner' key={i}>
+                      <img src={p.src} alt={p.alt} />
+                    </a>
+                  ) : (
+                    <div className='about-partner' key={i}>
+                      <img src={p.src} alt="" />
+                    </div>
+                  )
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </Reveal>
 
