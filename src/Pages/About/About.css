@@ -33,11 +33,6 @@
   --shadow-md: 0 12px 32px rgba(12, 80, 136, 0.12);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Global left/right margin for EVERY section except the hero */
-  --page-gutter: 65px;
-  /* Left/right margin for the hero only */
-  --hero-gutter: 10px;
-
   /* Type scale */
   --fs-p:     18px;
   --fs-title: 22px;
@@ -51,6 +46,8 @@
 }
 
 .about-root {
+  --page-gutter: 65px;
+  --hero-gutter: 10px;
   font-family: var(--font-sans);
   background-color: var(--g-bg);
   color: var(--g-text);
@@ -260,7 +257,7 @@
 /* ── SHARED SECTION HEADER ── */
 .about-sec-head {
   max-width: 680px;
-  margin: 0 auto 44px;
+  margin: 0 auto 32px;
   text-align: center;
   position: relative;
   z-index: 1;
@@ -357,11 +354,11 @@
 
 /* ── 1. INTRO ── */
 .about-intro {
-  margin-top: 80px;
-  margin-bottom: 70px;
+  margin-top: 32px;
+  margin-bottom: 32px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 70px;
+  gap: 48px;
   align-items: start;
 }
 
@@ -432,17 +429,34 @@
 /* ── 2. PARTNERS ── */
 .about-partners {
   text-align: center;
-  margin-bottom: 80px;
+  margin-bottom: 32px;
 }
 .about-partners-caption {
   max-width: 640px;
-  margin: 0 auto 30px;
+  margin: 0 auto 24px;
   font-size: 16px;
   line-height: 1.6;
   color: var(--g-muted);
   text-align-last: center;
 }
-.about-partner-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.about-partner-row {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.about-partner-track {
+  display: flex;
+  width: max-content;
+  animation: about-partner-slide 32s linear infinite;
+}
+.about-partner-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  padding-right: 12px;
+}
 .about-partner {
   flex: 0 0 170px; width: 170px; height: 100px;
   display: flex; align-items: center; justify-content: center;
@@ -451,10 +465,19 @@
 .about-partner:hover { transform: translateY(-4px); }
 .about-partner img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 
+@keyframes about-partner-slide {
+  to { transform: translateX(-25%); }
+}
+
+.about-partner-row:hover .about-partner-track,
+.about-partner-row:focus-within .about-partner-track {
+  animation-play-state: paused;
+}
+
 /* ── 3. WHY CHOOSE US (light band) ── */
 .about-why {
   background: var(--g-border-soft);
-  padding-top: 80px;
+  padding-top: 40px;
   padding-bottom: 0;
   overflow: hidden;
 }
@@ -503,7 +526,7 @@
   color: var(--g-deep);
   box-shadow: var(--shadow-md);
 }
-.about-why-text { padding-bottom: 80px; }
+.about-why-text { padding-bottom: 40px; }
 .about-meters { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
 .about-meter-meta { display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; color: var(--g-text); margin-bottom: 6px; }
 .about-meter-meta strong { color: var(--g-primary); }
@@ -519,9 +542,9 @@
   font-family: var(--font-sans);
   background: linear-gradient(180deg, #0C5088 0%, #0A4373 100%);
   color: var(--g-white);
-  margin-top: 70px;
-  padding-top: 56px;
-  padding-bottom: 56px;
+  margin-top: 32px;
+  padding-top: 40px;
+  padding-bottom: 40px;
 }
 
 .about-mv-container {
@@ -657,8 +680,8 @@
 /* ── 4. GALLERY ── */
 .about-gallery {
   position: relative;
-  margin-top: 90px;
-  margin-bottom: 70px;
+  margin-top: 32px;
+  margin-bottom: 32px;
   overflow: hidden;
 }
 .about-gal-doodle { position: absolute; color: #cddbe7; pointer-events: none; }
@@ -672,14 +695,14 @@
 
 /* ── 5. STATS (dashed box) ── */
 .about-stats-section {
-  margin-bottom: 20px;
+  margin-bottom: 32px;
 }
 .about-stats-box {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border: 2px dashed var(--g-muted-2);
   border-radius: 16px;
-  padding: 30px 10px;
+  padding: 24px 10px;
   background: var(--g-white);
 }
 .about-stat { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 6px 12px; }
@@ -690,15 +713,15 @@
 
 /* ── GOALS & TIMELINE ── */
 .about-goals-section {
-  margin-top: 90px;
-  margin-bottom: 90px;
+  margin-top: 32px;
+  margin-bottom: 32px;
 }
 
 .about-goals-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 60px;
+  margin-bottom: 32px;
 }
 
 .about-badge-pill {
@@ -875,7 +898,7 @@
 
 /* ── 6. TESTIMONIAL ── */
 .about-testi {
-  margin-bottom: 90px;
+  margin-bottom: 32px;
 }
 .about-testi-wrap { display: grid; grid-template-columns: 40px 1fr 40px; gap: 16px; align-items: center; }
 .about-testi-arrow {
@@ -930,7 +953,7 @@
 
 /* ── 7. LATEST NEWS ── */
 .about-news {
-  margin-bottom: 90px;
+  margin-bottom: 32px;
   position: relative;
 }
 
@@ -940,8 +963,8 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 20px;
-  margin-bottom: 36px;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
 .about-news-head .about-eyebrow-leaf {
@@ -966,7 +989,7 @@
 
 /* ── 8. CTA BANNER ── */
 .about-banner-section {
-  margin-bottom: 70px;
+  margin-bottom: 32px;
 }
 
 .about-banner {
@@ -1062,7 +1085,7 @@
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 10px;
-  margin-bottom: 70px;
+  margin-bottom: 32px;
 }
 .about-strip figure { margin: 0; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--g-border-soft); }
 .about-strip img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-smooth); }
@@ -1140,7 +1163,7 @@
 
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
-  :root { --page-gutter: 32px; }
+  .about-root { --page-gutter: 32px; }
 
   .main-content .about-root > section.about-why,
   .about-root > section.about-why,
@@ -1150,7 +1173,7 @@
     padding-right: 28px !important;
   }
 
-  .about-intro { grid-template-columns: 1fr; gap: 50px; }
+  .about-intro { grid-template-columns: 1fr; gap: 32px; }
   .about-why-grid { grid-template-columns: 1fr 1fr; }
   .about-why-person { grid-column: 1 / -1; max-width: 360px; margin: 0 auto; }
   .about-why-text { padding-bottom: 20px; }
@@ -1167,8 +1190,8 @@
   }
 
   .about-mv-section {
-    padding-top: 44px;
-    padding-bottom: 44px;
+    padding-top: 32px;
+    padding-bottom: 32px;
   }
 
   .about-mv-section .about-mv-card {
@@ -1226,7 +1249,7 @@
 }
 
 @media (max-width: 640px) {
-  :root { --page-gutter: 16px; }
+  .about-root { --page-gutter: 16px; }
 
   .main-content .about-root > section.about-why,
   .about-root > section.about-why,
@@ -1272,6 +1295,31 @@
   .about-hero-container,
   .about-reveal,
   .about-mv-section .about-mv-card {
+    transition: none;
+  }
+
+  .about-partner-row {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .about-partner-track {
+    width: 100%;
+    justify-content: center;
+    animation: none;
+  }
+
+  .about-partner-group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .about-partner-group:not([aria-hidden='true']) {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .about-partner {
     transition: none;
   }
 
