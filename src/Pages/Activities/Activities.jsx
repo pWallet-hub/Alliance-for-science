@@ -189,17 +189,18 @@ function ProjectTile({ project, onOpen }) {
   );
 }
 
-function Hero({ title, image, crumb }) {
+function Hero({ title, image, crumb, description }) {
   return (
     <section className="p-hero">
       <img src={image} alt="" />
       <div className="p-hero-inner">
-        <div className="p-breadcrumb">
+        <h1 className="p-hero-title">{title}</h1>
+        <nav className="p-breadcrumb" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
           <span>&raquo;</span>
           {crumb}
-        </div>
-        <h1 className="p-hero-title">{title}</h1>
+        </nav>
+        {description && <p className="p-hero-description">{description}</p>}
       </div>
     </section>
   );
@@ -335,18 +336,15 @@ function Activities() {
   /* ───────── PROJECTS LIST VIEW ───────── */
   return (
     <div className="projects-root">
-      <Hero title="Our Projects" image={activityImage3} crumb={<span>Our Projects</span>} />
+      <Hero
+        title="Our Projects"
+        image={activityImage3}
+        crumb={<span>Our Projects</span>}
+        description="From the OFAB Rwanda forum to the BioCap Centre of Excellence and the CMP crop programme, our projects move agricultural biotechnology from the lab to the policy table to the farm."
+      />
 
       <section className="p-list-section">
         <div className="p-container">
-          <div className="p-intro">
-            <p>
-              From the OFAB Rwanda forum to the BioCap Centre of Excellence and the CMP crop
-              programme, our projects move agricultural biotechnology from the lab to the
-              policy table to the farm.
-            </p>
-          </div>
-
           <div className="p-grid">
             {projects.map((p) => <ProjectTile key={p.id} project={p} onOpen={go} />)}
           </div>

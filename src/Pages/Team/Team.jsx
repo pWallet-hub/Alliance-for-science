@@ -19,7 +19,7 @@ import media from '../../assets/image/media-award.jpg';
 
 // Icons
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaRegClock, FaGraduationCap } from 'react-icons/fa';
-import { FaGithub, FaXTwitter, FaInstagram, FaLinkedinIn, FaShareNodes, FaLeaf } from 'react-icons/fa6';
+import { FaFacebookF, FaGithub, FaXTwitter, FaInstagram, FaLinkedinIn, FaShareNodes, FaLeaf } from 'react-icons/fa6';
 import { ArrowUpRight, ArrowRight, ArrowLeft, Send, Sparkles } from 'lucide-react';
 
 /* Line-art leaf (bottom-left of the hero) */
@@ -52,7 +52,8 @@ function SprigDoodle({ className = '' }) {
 }
 
 /* Social icons shown on hover (list) and in the profile (detail).
-   Pass a `links` object ({ github, x, linkedin, instagram }) per member.
+   Pass a `links` object ({ github | facebook, x, linkedin, instagram }) per member.
+   The first icon is GitHub when the member has a `github` link, otherwise Facebook.
    Any missing link falls back to "#" until a real profile is added. */
 function Socials({ className = '', links = {} }) {
   const item = (url, label, Icon) => {
@@ -70,7 +71,9 @@ function Socials({ className = '', links = {} }) {
 
   return (
     <div className={`team-socials ${className}`}>
-      {item(links.github, 'GitHub', FaGithub)}
+      {links.github
+        ? item(links.github, 'GitHub', FaGithub)
+        : item(links.facebook, 'Facebook', FaFacebookF)}
       {item(links.x, 'X', FaXTwitter)}
       {item(links.linkedin, 'LinkedIn', FaLinkedinIn)}
       {item(links.instagram, 'Instagram', FaInstagram)}
@@ -96,7 +99,7 @@ function Team() {
       phone: "+250 788 123 456",
       email: "n.pacifique@afs-rwanda.org",
       location: "Kigali, Rwanda",
-      socials: { github: '#', x: '#', linkedin: '#', instagram: '#' },
+      socials: { facebook: '#', x: '#', linkedin: '#', instagram: '#' },
       skills: [
         { label: "Leadership & Strategy", value: "95%" },
         { label: "Science Communication", value: "90%" },
@@ -120,7 +123,7 @@ function Team() {
       phone: "+250 788 654 321",
       email: "n.gisele@afs-rwanda.org",
       location: "Kigali, Rwanda",
-      socials: { github: '#', x: '#', linkedin: '#', instagram: '#' },
+      socials: { facebook: '#', x: '#', linkedin: '#', instagram: '#' },
       skills: [
         { label: "Brand Management", value: "94%" },
         { label: "Public Relations", value: "88%" },
@@ -145,7 +148,7 @@ function Team() {
       email: "n.agape@afs-rwanda.org",
       location: "Kigali, Rwanda",
       socials: {
-        github: '#',
+        facebook: '#',
         x: '#',
         linkedin: 'https://www.linkedin.com/in/agape-nduwamungu-bba7ba174/',
         instagram: '#'
