@@ -67,7 +67,7 @@ export default function CollectionDetail() {
   return (
     <div className="gallery-page gallery-page--detail">
       {/* ── Hero Banner (defaults to blank green backdrop until cover resolves) ── */}
-      <section className="gallery-hero" style={{ backgroundColor: '#1f4d2b' }}>
+      <section className="gallery-hero" style={{ backgroundColor: '#083A63' }}>
         <div className="gallery-hero__bg">
           {heroCover && (
             <img
@@ -79,14 +79,14 @@ export default function CollectionDetail() {
         </div>
 
         <div className="gallery-hero__content">
+          <h1 className="gallery-hero__title">
+            {collection?.title || 'Loading Collection…'}
+          </h1>
           <p className="gallery-hero__eyebrow">
             <Link to="/gallery" className="gallery-hero__back-link">
               Home › Our Gallery
             </Link>
           </p>
-          <h1 className="gallery-hero__title">
-            {collection?.title || 'Loading Collection…'}
-          </h1>
           {collection?.caption && (
             <p className="gallery-hero__sub">{collection.caption}</p>
           )}

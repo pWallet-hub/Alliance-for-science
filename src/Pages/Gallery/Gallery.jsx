@@ -141,18 +141,12 @@ export default function Gallery() {
         </div>
 
         <div className="gallery-hero__content">
-          <p className="gallery-hero__eyebrow">Home › Gallery</p>
           <h1 className="gallery-hero__title">Photo <span>Collections</span></h1>
+          <p className="gallery-hero__eyebrow">Home › Gallery</p>
           <p className="gallery-hero__sub">
             A visual record of our research field trials, team milestones, and community work advancing agricultural science in Rwanda.
           </p>
           <div className="gallery-hero__count"><Images size={13} /> {items.length} collections</div>
-        </div>
-
-        <div className="gallery-hero__wave">
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5,73.84-4.36,147.54,16.88,218.2,35.26,69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-1.42,1200,34.75V0Z" fill="#F4F9FE" />
-          </svg>
         </div>
       </section>
 

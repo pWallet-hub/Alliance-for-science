@@ -27,7 +27,7 @@
 
   /* Space the navbar takes above the page. The hero is pulled up by this much so its
      photo starts at the very top, behind the floating navbar (like the About page). */
-  --nav-space: 164px;
+  --nav-space: 130px;
 }
 
 *, *::before, *::after {
@@ -117,7 +117,7 @@
 }
 .team-root .team-hero-subtitle {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 18px;
+  font-size: clamp(15px, 1.5vw, 18px);
   line-height: 1.7;
   color: var(--g-white);
   max-width: 760px;
@@ -128,8 +128,11 @@
 }
 
 @media (max-width: 1024px) {
-  .team-root { --nav-space: 130px; }
   .team-hero { min-height: clamp(500px, 68vh, 660px); padding: 120px 24px 100px; }
+}
+
+@media (max-width: 1279px) {
+  .team-root { --nav-space: 110px; }
 }
 
 /* ── LIST VIEW ── */
