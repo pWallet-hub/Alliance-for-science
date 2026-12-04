@@ -1,5 +1,6 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import Header from './Components/Header/Header';
 import Sidebar from './Components/Header/Sidebar';
 import Home from './Pages/Home/Home';
@@ -11,9 +12,20 @@ import Gallery from './Pages/Gallery/Gallery';
 import CollectionDetail from './Pages/Gallery/CollectionDetail';
 import Footer from './Components/Footer/Footer';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="app">
         <Header />
         <div className="sidebar-content">

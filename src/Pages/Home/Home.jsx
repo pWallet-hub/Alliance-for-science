@@ -24,7 +24,9 @@ import biocapImage from '../../assets/image/biocap-image.jpg'
 import rmc from '../../assets/image/rmc.jpg';
 import biocapLaunch from '../../assets/image/biocap-launch.jpg';
 import presentation from '../../assets/image/presentation.jpg';
+import presentations from '../../assets/image/presentation-01.jpg';
 import award from '../../assets/image/afs-image.jpg';
+import awards from '../../assets/image/communication-induction-02.jpg';
 import biocap from '../../assets/image/labrevolencia.png';
 
 /* Line-art doodles (olive sprig, bubble) like the template's pale outlines */
@@ -156,12 +158,12 @@ function Home() {
   }, []);
 
   const galleryImgs = [
-    { src: aboutimage, alt: 'Participants at an Alliance for Science Rwanda event', title: 'Connecting communities and science' },
-    { src: award, alt: 'Award presentation at an Alliance for Science event', title: 'Recognizing science communication', play: true },
+    { src: biocapImage, alt: 'Participants at an Alliance for Science Rwanda event', title: 'Connecting communities and science' },
+    { src: awards, alt: 'Award presentation at an Alliance for Science event', title: 'Recognizing science communication', play: true },
     { src: audience, alt: 'Audience at an Alliance for Science Rwanda session', title: 'Bringing science to communities' },
     { src: heroBg, alt: 'Alliance for Science Rwanda field and research work', title: 'Documenting research in the field' },
     { src: media, alt: 'Alliance for Science Rwanda media engagement', title: 'Strengthening agricultural media' },
-    { src: presentation, alt: 'Alliance for Science Rwanda research presentation', title: 'Sharing evidence-based research' },
+    { src: presentations, alt: 'Alliance for Science Rwanda research presentation', title: 'Sharing evidence-based research' },
   ];
   /* Rotate the list and repeat it so the strip is always full */
   const rotated = [...galleryImgs.slice(galIdx), ...galleryImgs.slice(0, galIdx)];
@@ -372,7 +374,7 @@ function Home() {
                 <span className="pill-tag">{m.tag}</span>
                 <h3>{m.t}</h3>
                 <p>{m.p}</p>
-                <div className="mile-img" style={{ '--img': `url(${m.img})` }}><img src={m.img} alt={m.t} loading="lazy" /></div>
+                <div className="mile-img"><img src={m.img} alt={m.t} loading="lazy" /></div>
               </article>
             ))}
           </div>
