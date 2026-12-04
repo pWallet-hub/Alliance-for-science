@@ -1166,8 +1166,41 @@
 }
 
 /* ── RESPONSIVE ── */
+@media (min-width: 1441px) {
+  .about-award--why {
+    top: auto;
+    right: 2px;
+    bottom: 2px;
+    width: clamp(260px, 14vw, 360px);
+    padding: clamp(18px, 1.1vw, 28px);
+    border-radius: clamp(18px, 1vw, 26px);
+  }
+  .about-award--why .about-award-head { gap: clamp(12px, 0.75vw, 18px); }
+  .about-award--why .about-award-icon {
+    width: clamp(40px, 2.5vw, 56px);
+    height: clamp(40px, 2.5vw, 56px);
+  }
+  .about-award--why strong { font-size: clamp(18px, 0.95vw, 24px); }
+  .about-award--why p { font-size: clamp(16px, 0.8vw, 20px); line-height: 1.55; }
+}
+
+@media (max-width: 1440px) {
+  .about-why { padding-bottom: 24px; }
+  .about-why-person img { max-height: 440px; }
+  .about-award--why {
+    top: auto;
+    right: 2px;
+    bottom: 2px;
+    width: clamp(190px, 17vw, 230px);
+    padding: 14px 16px;
+  }
+  .about-award--why strong { font-size: 15px; }
+  .about-award--why p { font-size: 14px; line-height: 1.5; }
+}
+
 @media (max-width: 1024px) {
   .about-root { --page-gutter: 32px; }
+  .about-why { padding-bottom: 28px; }
 
   .main-content .about-root > section.about-why,
   .about-root > section.about-why,
@@ -1181,7 +1214,15 @@
   .about-intro-media { display: block; max-width: 460px; }
   .about-intro-photo { aspect-ratio: 5 / 6; }
   .about-why-grid { grid-template-columns: 1fr 1fr; }
-  .about-why-person { grid-column: 1 / -1; max-width: 360px; margin: 0 auto; }
+  .about-why-person {
+    grid-column: 1 / -1;
+    max-width: 360px;
+    min-height: 360px;
+    margin: 0 auto;
+    align-items: flex-end;
+  }
+  .about-why-person img { max-height: 400px; }
+  .about-award--why { width: min(230px, 75%); }
   .about-why-text { padding-bottom: 20px; }
   .about-gallery-row { grid-template-columns: repeat(2, 1fr); }
   .about-stats-box { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
