@@ -19,7 +19,7 @@ import media from '../../assets/image/media-award.jpg';
 
 // Icons
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaRegClock, FaGraduationCap } from 'react-icons/fa';
-import { FaFacebookF, FaXTwitter, FaInstagram, FaLinkedinIn, FaShareNodes, FaLeaf } from 'react-icons/fa6';
+import { FaGithub, FaXTwitter, FaInstagram, FaLinkedinIn, FaShareNodes, FaLeaf } from 'react-icons/fa6';
 import { ArrowUpRight, ArrowRight, ArrowLeft, Send, Sparkles } from 'lucide-react';
 
 /* Line-art leaf (bottom-left of the hero) */
@@ -51,14 +51,29 @@ function SprigDoodle({ className = '' }) {
   );
 }
 
-/* Social icons shown on hover (list) and in the profile (detail). Replace the # links with real profiles. */
-function Socials({ className = '' }) {
+/* Social icons shown on hover (list) and in the profile (detail).
+   Pass a `links` object ({ github, x, linkedin, instagram }) per member.
+   Any missing link falls back to "#" until a real profile is added. */
+function Socials({ className = '', links = {} }) {
+  const item = (url, label, Icon) => {
+    const isReal = url && url !== '#';
+    return (
+      <a
+        href={url || '#'}
+        aria-label={label}
+        {...(isReal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        <Icon />
+      </a>
+    );
+  };
+
   return (
     <div className={`team-socials ${className}`}>
-      <a href="#" aria-label="Facebook"><FaFacebookF /></a>
-      <a href="#" aria-label="X"><FaXTwitter /></a>
-      <a href="#" aria-label="LinkedIn"><FaLinkedinIn /></a>
-      <a href="#" aria-label="Instagram"><FaInstagram /></a>
+      {item(links.github, 'GitHub', FaGithub)}
+      {item(links.x, 'X', FaXTwitter)}
+      {item(links.linkedin, 'LinkedIn', FaLinkedinIn)}
+      {item(links.instagram, 'Instagram', FaInstagram)}
     </div>
   );
 }
@@ -79,8 +94,9 @@ function Team() {
       tag: "Leadership",
       avatar: image1,
       phone: "+250 788 123 456",
-      email: "pacifique@scienceally.org",
+      email: "n.pacifique@afs-rwanda.org",
       location: "Kigali, Rwanda",
+      socials: { github: '#', x: '#', linkedin: '#', instagram: '#' },
       skills: [
         { label: "Leadership & Strategy", value: "95%" },
         { label: "Science Communication", value: "90%" },
@@ -88,7 +104,7 @@ function Team() {
       ],
       hours: { monFri: "09:00 AM - 05:00 PM", sat: "09:00 AM - 01:00 PM" },
       heroBio: "Leading strategic direction, biotechnology advocacy, and high-impact science communications across regional research hubs in Rwanda.",
-      aboutMe: "Pacifique Nshimiyimana serves as Executive Director at Alliance for Science Rwanda, spearheading national strategic leadership, biotechnology advocacy, and biosafety communication. Driven by a commitment to evidence-based agricultural transformation, he bridges the gap between international research hubs, regional policymakers, and local farming communities to foster sustainable food systems across Rwanda.",
+      aboutMe: "Pacifique Nshimiyimana serves as Country Director at Alliance for Science Rwanda, spearheading national strategic leadership, biotechnology advocacy, and biosafety communication. Driven by a commitment to evidence-based agricultural transformation, he bridges the gap between international research hubs, regional policymakers, and local farming communities to foster sustainable food systems across Rwanda.",
       stats: { impact: "10+ Years", projects: "50+ Delivered", expertise: "Core Leader" },
       highlightsParagraph: "Pacifique provides overarching strategic leadership across agricultural technology advocacy and biosafety communication initiatives in Rwanda. By establishing key collaborations with international research institutions and regional policy desks, he translates complex genomic and agricultural data into accessible public policy frameworks that empower local farming ecosystems.",
       education: [
@@ -102,8 +118,9 @@ function Team() {
       tag: "Communications",
       avatar: image2,
       phone: "+250 788 654 321",
-      email: "gisele@scienceally.org",
+      email: "n.gisele@afs-rwanda.org",
       location: "Kigali, Rwanda",
+      socials: { github: '#', x: '#', linkedin: '#', instagram: '#' },
       skills: [
         { label: "Brand Management", value: "94%" },
         { label: "Public Relations", value: "88%" },
@@ -122,44 +139,58 @@ function Team() {
     {
       name: "Agape Nduwamungu",
       role: "Administration Officer",
-      tag: "Technology",
+      tag: "Administration",
       avatar: image3,
       phone: "+250 788 999 888",
-      email: "agape@scienceally.org",
+      email: "n.agape@afs-rwanda.org",
       location: "Kigali, Rwanda",
+      socials: {
+        github: '#',
+        x: '#',
+        linkedin: 'https://www.linkedin.com/in/agape-nduwamungu-bba7ba174/',
+        instagram: '#'
+      },
       skills: [
-        { label: "Fullstack Architecture", value: "93%" },
-        { label: "Cloud Infrastructure", value: "89%" },
-        { label: "Network Security", value: "95%" }
+        { label: "Multi-tasking & Coordination", value: "94%" },
+        { label: "Written Communication", value: "92%" },
+        { label: "Office & Records Management", value: "90%" }
       ],
       hours: { monFri: "09:00 AM - 05:00 PM", sat: "Closed" },
-      heroBio: "Architecting cloud systems, maintaining bioinformatics data pipelines, and ensuring zero-downtime IT platforms.",
-      aboutMe: "Agape Nduwamungu manages computational infrastructure and IT services at Alliance for Science Rwanda. He is responsible for building secure, scalable cloud systems and data platforms that host agricultural research databases, digital media archives, and internal communication tools.",
-      stats: { impact: "5+ Years", projects: "40+ Deployments", expertise: "SysOps Specialist" },
-      highlightsParagraph: "Agape engineers zero-downtime server architectures and automated data pipelines that support the organization's digital reach. From managing internal network security protocols to deploying scalable web applications for science outreach, his technical solutions ensure seamless digital operations.",
+      heroBio: "A self-motivated, goal-oriented administrator with a Computer Science background, keeping Alliance for Science Rwanda organized through office operations, coordination and clear written communication.",
+      aboutMe: "Agape Nduwamungu is the Administration Officer at Alliance for Science Rwanda. Self-motivated and goal-oriented, he loves working with people and is a skilled multi-tasker with strong written communication. He holds a Bachelor of Science in Computer Science from Daystar University, where he served as Organizing Secretary of the Daystar Information & Technology Association (DITA). At the Alliance he oversees day-to-day office operations, records management, logistics and the coordination of meetings, workshops and partner visits, so that programme teams can focus on science communication and policy work.",
+      stats: { impact: "5+ Years", projects: "40+ Events Coordinated", expertise: "Operations Support" },
+      highlightsParagraph: "Agape keeps the organization running efficiently behind the scenes. He juggles multiple priorities at once, maintains documentation and filing systems, drafts clear written communication, schedules stakeholder meetings and field events, and is the first point of contact for visitors, partners and suppliers. His people-first approach and his technology background, built through his Computer Science degree and leadership in DITA, help every team stay organized, well supported and connected.",
       education: [
-        { year: "2019", certificate: "B.Sc. In Computer Engineering", institution: "Carnegie Mellon University Africa" },
-        { year: "2016", certificate: "Advanced Diploma in Information Technology", institution: "IPRC Kigali" }
+        { year: "2016 – 2020", certificate: "B.Sc. In Computer Science", institution: "Daystar University" },
+        { year: "2016 – 2020", certificate: "Organizing Secretary, Daystar Information & Technology Association (DITA)", institution: "Daystar University" }
       ]
     },
     {
       name: "Felix Bikorimana",
-      role: "Software Engineer",
-      tag: "Technology",
+      role: "Senior Software Engineer",
+      tag: "Software Engineering",
       avatar: rugangazi,
       phone: "+250 780 941 222",
-      email: "bikofelix2020@gmail.com",
+      email: "b.felix@afs-rwanda.org",
       location: "Kigali, Rwanda",
+      socials: {
+        github: 'https://github.com/felixaveiro',
+        x: 'https://x.com/FelixBikor82583',
+        linkedin: 'https://www.linkedin.com/in/felix-bikorimana-1972ba261/',
+        instagram: 'https://www.instagram.com/rugangazi_felix/'
+      },
       skills: [
         { label: "Python & Backend Systems", value: "94%" },
         { label: "Full Stack (React/Next.js)", value: "90%" },
-        { label: "AI/ML Integration", value: "88%" }
+        { label: "AI/ML Integration", value: "88%" },
+        { label: "CI/CD & Cloud Infrastructure", value: "91%" },
+        { label: "Monitoring, Security & Uptime", value: "88%" }
       ],
       hours: { monFri: "09:00 AM - 05:00 PM", sat: "Closed" },
-      heroBio: "Software Engineer building practical digital products across web, data, and AI. I develop full-stack applications, lead technical teams, and turn complex business challenges into reliable, user-friendly solutions that create real value for organizations and communities.",
-      aboutMe: "Felix Bikorimana is a Full Stack Software Engineer specializing in Python backends, modern React/Next.js interfaces, and AI model integrations. At Alliance for Science Rwanda, he develops data dashboards and web applications that connect complex agricultural metrics to intuitive user interfaces.",
-      stats: { impact: "3+ Years", projects: "6+ Delivered", expertise: "AI/ML Developer" },
-      highlightsParagraph: "Felix develops web platforms that integrate machine learning models with interactive dashboards. Having built award-winning predictive tools for data analysis, he focuses on optimizing automated ETL pipelines and exposing RESTful APIs that streamline how scientific data is visualized and consumed.",
+      heroBio: "Senior Software Engineer building practical digital products across web, data, and AI, and running the infrastructure that keeps them secure, fast and always available. I develop full-stack applications, lead technical teams, and turn complex challenges into reliable, user-friendly solutions that create real value for organizations and communities.",
+      aboutMe: "Felix Bikorimana is a Senior Software Engineer specializing in Python backends, modern React/Next.js interfaces, AI model integrations, and DevOps. At Alliance for Science Rwanda, he develops data dashboards and web applications that connect complex agricultural metrics to intuitive user interfaces, and he also manages the servers, cloud environments and deployment pipelines behind the organization's websites and digital platforms, keeping them secure, monitored and reliable.",
+      stats: { impact: "3+ Years", projects: "6+ Systems Delivered", expertise: "Senior Engineer" },
+      highlightsParagraph: "Felix develops web platforms that integrate machine learning models with interactive dashboards, and builds the automated ETL pipelines and RESTful APIs that streamline how scientific data is visualized and consumed. He also designs and maintains the infrastructure behind them: automated CI/CD pipelines, containerized deployments, cloud hosting, backups and monitoring. He hardens access and network security and tracks performance and uptime, so every system ships safely and stays available. Having built award-winning predictive tools for data analysis, he works closely with the wider team to deliver updates quickly and reliably.",
       education: [
         { year: "2021 – 2025", certificate: "B.Sc. In Computer Engineering", institution: "University of Rwanda" },
         { year: "2025", certificate: "NISR AI Hackathon Winner — NutriVision AI", institution: "National Institute of Statistics of Rwanda" }
@@ -187,11 +218,11 @@ function Team() {
         <LeafDoodle className="team-doodle team-doodle--left" />
         <SprigDoodle className="team-doodle team-doodle--right" />
         <div className={`team-hero-container ${heroLoaded ? 'hero-loaded' : ''}`}>
-          <h1 className="team-hero-title">{current ? 'Team Details' : 'Our Team Member'}</h1>
+          <h1 className="team-hero-title">{current ? 'Team Details' : 'Our Team'}</h1>
 
           <div className="team-hero-pill">
             <Sparkles size={13} />
-            <span>ALLIANCE FOR SCIENCE RWANDA</span>
+            <span>{current ? current.role.toUpperCase() : 'ALLIANCE FOR SCIENCE RWANDA'}</span>
           </div>
 
           <p className="team-hero-subtitle">
@@ -213,7 +244,7 @@ function Team() {
                     <img src={m.avatar} alt={m.name} loading="lazy" />
                   </button>
                   <div className="team-share-wrap">
-                    <Socials className="team-socials--pop" />
+                    <Socials className="team-socials--pop" links={m.socials} />
                     <span className="team-share" aria-hidden="true"><FaShareNodes /></span>
                   </div>
                 </div>
@@ -267,7 +298,7 @@ function Team() {
                 </div>
                 <div className="team-contact-item">
                   <span className="team-contact-icon"><FaShareNodes /></span>
-                  <Socials />
+                  <Socials links={current.socials} />
                 </div>
               </div>
             </div>
