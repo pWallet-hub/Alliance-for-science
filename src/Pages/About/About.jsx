@@ -552,15 +552,8 @@ function About() {
               <h2>Join Us in Advancing <br />Science for Rwanda</h2>
             </div>
           </div>
-          <Link to="/contact" className='about-banner-btn'>Contact Today <ArrowUpRight size={14} /></Link>
+          <Link to="/contact" className='about-banner-btn'>Contact Today sbdmnx <ArrowUpRight size={14} /></Link>
         </div>
-      </Reveal>
-
-      {/* ── 9. PHOTO STRIP ── */}
-      <Reveal className='about-strip'>
-        {strip.map((src, i) => (
-          <figure key={i}><img src={src} alt="" loading="lazy" /></figure>
-        ))}
       </Reveal>
 
     </div>

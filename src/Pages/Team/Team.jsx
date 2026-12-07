@@ -8,14 +8,9 @@ import image2 from '../../assets/image/DGT_7871 copy.jpg';
 import image3 from '../../assets/image/DSC_1823.jpg';
 import rugangazi from '../../assets/image/rugangazi.jpg';
 
-// Hero / banner / strip images
+// Hero / banner images
 import aboutBg from '../../assets/image/about-bg.jpg';
 import heroBg from '../../assets/image/alliance-image-bg.jpg';
-import audience from '../../assets/image/Audience.jpg';
-import award from '../../assets/image/afs-image.jpg';
-import whyBg from '../../assets/image/bd-image.jpg';
-import annual from '../../assets/image/annual-review.jpg';
-import media from '../../assets/image/media-award.jpg';
 
 // Icons
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaRegClock, FaGraduationCap } from 'react-icons/fa';
@@ -201,7 +196,6 @@ function Team() {
     }
   ];
 
-  const strip = [audience, award, heroBg, whyBg, annual, media];
   const totalPages = Math.ceil(teamData.length / PER_PAGE);
   const pageItems = teamData
     .map((m, i) => ({ ...m, idx: i }))
@@ -373,7 +367,7 @@ function Team() {
         </section>
       )}
 
-      {/* ── CTA BANNER + PHOTO STRIP ── */}
+      {/* ── CTA BANNER ── */}
       <section className="team-bottom">
         <div className="team-banner">
           <img src={heroBg} alt="" className="team-banner-bg" loading="lazy" />
@@ -388,9 +382,6 @@ function Team() {
           <Link to="/contact" className="team-banner-btn">Contact Today <ArrowUpRight size={14} /></Link>
         </div>
 
-        <div className="team-strip">
-          {strip.map((src, i) => (<figure key={i}><img src={src} alt="" loading="lazy" /></figure>))}
-        </div>
       </section>
 
     </div>

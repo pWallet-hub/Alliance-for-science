@@ -1,9 +1,101 @@
 /* ═══════════════════════════════════════════
    FOOTER — Alliance for Science Rwanda
-   Dark photo background · 4 columns · yellow accents
+   Gallery strip + quote CTA card + dark photo footer
 ═══════════════════════════════════════════ */
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
+.site-end {
+  --cta-h: clamp(300px, 21vw, 460px);        /* total card height */
+  --cta-overlap: calc(var(--cta-h) / 2);     /* footer starts at HALF of the card */
+  --cta-pop: clamp(50px, 4vw, 100px);        /* how far the person photo rises above the card */
+  --cta-page-x: 65px;
+  --c-white: #fff; --c-sky: #BEE0FC; --c-soft: #E7F2FC; --c-text: #16324B; --c-primary: #0C5088;
+  --c-shadow: 0 12px 32px rgba(12,80,136,.12);
+}
+
+/* the footer sinks under the lower half of the card, and its content is pushed down so nothing sits behind the card */
+.site-end .footer { margin-top: calc(var(--cta-overlap) * -1); }
+.site-end .footer-container { padding-top: calc(var(--cta-overlap) + 64px); }
+
+/* ═══ GALLERY STRIP (white background) ═══ */
+.footer-gallery-wrap { background: #fff; padding: 30px 0; }
+.footer-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin: 0 65px;
+}
+.footer-gallery-strip figure {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.05;
+  background: #e7f2fc;
+}
+.footer-gallery-strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.22,1,.36,1);
+}
+.footer-gallery-strip figure:hover img { transform: scale(1.06); }
+
+/* ═══ QUOTE CTA ═══ */
+.cta-section {
+  position: relative; z-index: 10;
+  padding: var(--cta-pop) 0 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: linear-gradient(180deg, var(--c-soft) 0 calc(100% - var(--cta-overlap)), transparent calc(100% - var(--cta-overlap)) 100%);
+}
+.cta-section *, .cta-section *::before, .cta-section *::after { box-sizing: border-box; }
+.cta-container { padding: 0 var(--cta-page-x); }
+
+.cta-panel {
+  --cta-yellow: #F2DC5D;
+  position: relative; width: 80%; margin: 0 auto; height: var(--cta-h);
+  display: flex; align-items: center;
+}
+.cta-bg { position: absolute; inset: 0; border-radius: 28px; overflow: hidden; background: var(--c-primary); box-shadow: var(--c-shadow); }
+.cta-bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.cta-bg-tint { position: absolute; inset: 0; background:
+    linear-gradient(90deg, rgb(20 90 150 / .88) 0%, rgb(20 90 150 / .80) 40%, rgb(20 90 150 / 0) 72%),
+    linear-gradient(180deg, rgb(75 156 220 / .62) 0 calc(100% - var(--cta-overlap)), rgb(12 80 136 / .57) calc(100% - var(--cta-overlap)) 100%); }
+
+.cta-section .doodle { position: absolute; pointer-events: none; z-index: 4; color: rgba(255,255,255,.85); }
+.cta-panel .doodle-wheat { width: clamp(190px, 14vw, 340px); left: 56%; bottom: 6px; transform: translateX(-50%); }
+.cta-panel .doodle-sprig-cta { width: clamp(120px, 9vw, 200px); right: 24px; top: 14px; z-index: 1; }
+
+.cta-content { position: relative; z-index: 2; width: 100%; max-width: 58%; padding: clamp(22px, 1.8vw, 48px) 0 clamp(22px, 1.8vw, 48px) clamp(40px, 3.6vw, 100px); color: var(--c-white); }
+.cta-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--c-white); }
+.cta-eyebrow svg { color: #B7E58A; }
+.cta-quote-mark { display: block; margin-bottom: 4px; font-size: clamp(16px, 1.3vw, 28px); color: var(--cta-yellow); }
+.cta-quote { margin: 0 0 clamp(10px, .9vw, 20px); max-width: 30em; }
+.cta-section .cta-quote p { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(15px, 1.35vw, 30px); line-height: 1.3; letter-spacing: -.01em; color: var(--c-white); text-align: left; text-align-last: left; text-shadow: 0 2px 10px rgba(5,33,61,.55), 0 1px 2px rgba(5,33,61,.5); }
+.cta-author { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: clamp(14px, 1.2vw, 28px); padding-left: 12px; border-left: 3px solid var(--cta-yellow); }
+.cta-author strong { font-size: clamp(12px, .85vw, 17px); font-weight: 700; color: var(--c-white); }
+.cta-author small { font-size: clamp(11px, .75vw, 15px); color: var(--c-sky); }
+.cta-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: var(--cta-yellow); color: var(--c-text); border: 0; border-radius: 999px; padding: clamp(10px, .75vw, 16px) clamp(24px, 1.7vw, 38px); font: 700 clamp(12px, .8vw, 15px) 'Plus Jakarta Sans', sans-serif; text-decoration: none; cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,.18); transition: transform .2s, background .2s; }
+.cta-btn:hover { transform: translateY(-2px); background: #f7e67e; }
+.cta-person { position: absolute; z-index: 2; right: clamp(24px, 4vw, 120px); bottom: 0; height: calc(100% + var(--cta-pop)); width: auto; max-width: 46%; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 14px 18px rgba(0,0,0,.25)); pointer-events: none; }
+
+@media (max-width: 1024px) {
+  .site-end { --cta-h: clamp(560px, 60vw, 640px); --cta-page-x: 32px; }
+  .cta-section { padding: 30px 0 0; }
+  .cta-panel { width: 100%; height: auto; min-height: var(--cta-h); align-items: flex-start; }
+  .cta-person { right: clamp(12px, 3vw, 32px); width: clamp(340px, 55vw, 520px); height: clamp(300px, 36vw, 380px); max-width: none; object-fit: cover; object-position: center bottom; }
+  .cta-section .doodle { display: none; }
+  .cta-content { max-width: 100%; padding: 28px 28px clamp(280px, 36vw, 360px); }
+  .cta-panel .doodle-wheat { display: block; left: auto; right: 24px; transform: none; width: 140px; }
+}
+@media (max-width: 640px) {
+  .site-end { --cta-h: clamp(760px, 210vw, 880px); --cta-page-x: 20px; }
+  .cta-content { padding: 24px 22px clamp(420px, 100vw, 460px); }
+  .cta-person { left: 50%; right: auto; width: clamp(280px, 85vw, 480px); height: clamp(340px, 100vw, 460px); transform: translateX(-50%); object-position: center bottom; }
+  .cta-panel .doodle-wheat, .cta-panel .doodle-sprig-cta { display: none; }
+}
+
+/* ═══ FOOTER ═══ */
 .footer {
   --f-overlay: rgba(5, 33, 61, .93);   /* dark blue tint over the photo (green: rgba(14,48,16,.92)) */
   --f-yellow: #F2DC5D;
@@ -20,13 +112,6 @@
 .footer *, .footer *::before, .footer *::after { box-sizing: border-box; }
 .footer a { text-decoration: none; color: inherit; }
 .footer ul { list-style: none; margin: 0; padding: 0; }
-
-/* ── HOME PAGE ONLY: the contact card straddles page and footer ──
-   Home.jsx adds the class "cta-overlap-page" to <body> while the home page is shown.
-   The footer is pulled up under the lower part of the card, and its content is
-   pushed down so nothing sits behind the card. --cta-overlap is set in Home.css. */
-body.cta-overlap-page .footer { margin-top: calc(var(--cta-overlap, 130px) * -1); }
-body.cta-overlap-page .footer-container { padding-top: calc(var(--cta-overlap, 130px) + 64px); }
 
 /* ── Grid ── */
 .footer-container {
@@ -147,9 +232,13 @@ body.cta-overlap-page .footer-container { padding-top: calc(var(--cta-overlap, 1
 
 /* ── Responsive ── */
 @media (max-width: 1100px) {
-  .footer-container { grid-template-columns: 1fr 1fr; gap: 44px 40px; padding-top: 56px; }
+  .footer-container { grid-template-columns: 1fr 1fr; gap: 44px 40px; }
+  .site-end .footer-container { padding-top: calc(var(--cta-overlap) + 56px); }
+  .footer-gallery-strip { margin: 0 32px; grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 640px) {
+  .footer-gallery-wrap { padding: 20px 0; }
+  .footer-gallery-strip { margin: 0 16px; grid-template-columns: repeat(2, 1fr); }
   .footer-container { grid-template-columns: 1fr; gap: 40px; }
   .footer-heading { font-size: 24px; margin-bottom: 22px; }
   .footer-links { gap: 16px; }
