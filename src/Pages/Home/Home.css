@@ -11,9 +11,6 @@
   --shadow-md: 0 12px 32px rgba(12,80,136,.12);
   --ease: cubic-bezier(.22,1,.36,1);
   --page-x: 65px; /* side margin for every section except the hero (smaller on tablet/phone, see media queries) */
-  --cta-h: clamp(300px, 21vw, 460px); /* total card height */
-  --cta-overlap: calc(var(--cta-h) / 2); /* footer starts at HALF of the card */ /* how far the contact card sinks into the footer (Footer.css uses the same value) */
-  --cta-pop: clamp(50px, 4vw, 100px);     /* how far the person photo rises above the card */
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -281,83 +278,32 @@
 .event-loc svg { color: var(--g-accent); }
 .event-loc em { font-style: normal; font-weight: 700; color: var(--g-primary); margin-left: auto; }
 
-/* 11. CTA (quote card: translucent blue tint over a photo, same blue colors as before) */
-/* z-index keeps the card above the footer; the card ends at the section's bottom edge and Footer.css pulls the footer up behind its lower part */
-/* background continues the Events section color right down to where the footer starts (half of the card), then turns transparent so the footer shows through behind the lower half; z-index 10 keeps the card above the footer */
-.home-container .cta-section { position: relative; z-index: 10; padding: var(--cta-pop) 0 0; background: linear-gradient(180deg, var(--g-soft) 0 calc(100% - var(--cta-overlap)), transparent calc(100% - var(--cta-overlap)) 100%); }
-.cta-panel {
-  --cta-top-rgb: 43, 120, 181;     /* upper blue  (#2B78B5) */
-  --cta-bottom-rgb: 12, 80, 136;   /* lower band  (#0C5088) */
-  --cta-tint: .80;                 /* tint strength: lower = more photo shows through, higher = more solid blue */
-  --cta-yellow: #F2DC5D;
-  position: relative; width: 80%; margin: 0 auto; height: var(--cta-h); display: flex; align-items: center; /* 80% = 20% narrower, centered */
-}
-.cta-bg { position: absolute; inset: 0; border-radius: 28px; overflow: hidden; background: var(--g-primary); box-shadow: var(--shadow-md); }
-.cta-bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-.cta-bg-tint { position: absolute; inset: 0; background:
-    /* 1. text side: stronger blue on the left so the words stay clear, fading out to the right so the photo stays visible */
-    linear-gradient(90deg, rgb(20 90 150 / .88) 0%, rgb(20 90 150 / .80) 40%, rgb(20 90 150 / 0) 72%),
-    /* 2. your two-tone band: lighter blue on top, deeper blue where the footer starts */
-    linear-gradient(180deg, rgb(75 156 220 / .62) 0 calc(100% - var(--cta-overlap)), rgb(12 80 136 / .57) calc(100% - var(--cta-overlap)) 100%); }
-.cta-panel .doodle { color: rgba(255,255,255,.85); }
-.cta-panel .doodle-wheat { width: clamp(190px, 14vw, 340px); left: 56%; bottom: 6px; transform: translateX(-50%); }
-.cta-panel .doodle-sprig-cta { width: clamp(120px, 9vw, 200px); right: 24px; top: 14px; z-index: 1; }
-.cta-content { position: relative; z-index: 2; width: 100%; max-width: 58%; padding: clamp(22px, 1.8vw, 48px) 0 clamp(22px, 1.8vw, 48px) clamp(40px, 3.6vw, 100px); color: var(--g-white); }
-.cta-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--g-white); }
-.cta-eyebrow svg { color: #B7E58A; }
-.cta-quote-mark { display: block; margin-bottom: 4px; font-size: clamp(16px, 1.3vw, 28px); color: var(--cta-yellow); }
-.cta-quote { margin: 0 0 clamp(10px, .9vw, 20px); max-width: 30em; }
-.home-container .cta-quote p { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(15px, 1.35vw, 30px); line-height: 1.3; letter-spacing: -.01em; color: var(--g-white); text-align: left; text-align-last: left; text-shadow: 0 2px 10px rgba(5,33,61,.55), 0 1px 2px rgba(5,33,61,.5); }
-.cta-author { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: clamp(14px, 1.2vw, 28px); padding-left: 12px; border-left: 3px solid var(--cta-yellow); }
-.cta-author strong { font-size: clamp(12px, .85vw, 17px); font-weight: 700; color: var(--g-white); }
-.cta-author small { font-size: clamp(11px, .75vw, 15px); color: var(--g-sky); }
-.cta-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: var(--cta-yellow); color: var(--g-text); border: 0; border-radius: 999px; padding: clamp(10px, .75vw, 16px) clamp(24px, 1.7vw, 38px); font: 700 clamp(12px, .8vw, 15px) 'Plus Jakarta Sans', sans-serif; text-decoration: none; cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,.18); transition: transform .2s, background .2s; }
-.cta-btn:hover { transform: translateY(-2px); background: #f7e67e; }
-.cta-person { position: absolute; z-index: 2; right: clamp(24px, 4vw, 120px); bottom: 0; height: calc(100% + var(--cta-pop)); width: auto; max-width: 46%; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 14px 18px rgba(0,0,0,.25)); pointer-events: none; }
+/* (The "Our Voice" quote card styles now live in Footer.css) */
+
 /* RESPONSIVE */
 @media (max-width: 1024px) {
   .home-container .home-hero { min-height: clamp(500px, 68vh, 660px); padding: 120px 0 100px; }
   .home-container .feature-banner { min-height: clamp(750px, 98vh, 950px); padding: 72px 0 50px; }
   .feature-card { margin-left: 0; }
   .home-container section { padding: 30px 0; }
-  .faq-grid, .milestones-head, .cta-card { grid-template-columns: 1fr; }
+  .faq-grid, .milestones-head { grid-template-columns: 1fr; }
   .home-container .about-section { padding: 20px var(--page-x); }
-  :root { --page-x: 32px; --cta-h: clamp(560px, 60vw, 640px); }
+  :root { --page-x: 32px; }
   .about-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "l r" "t t"; column-gap: 24px; row-gap: 24px; }
   .about-photo { min-height: 0; aspect-ratio: 4 / 3; }
   .about-grid .about-photo:first-child { grid-area: l; }
   .about-grid .about-photo:last-child { grid-area: r; }
   .about-text { grid-area: t; margin-top: 8px; }
   .pathway-card { flex-basis: 100%; }
-  .cta-photo { display: none; }
-  .cta-panel {
-    width: 100%;
-    height: auto;
-    min-height: var(--cta-h);
-    align-items: flex-start;
-  }
-  .cta-person {
-    display: block;
-    right: clamp(12px, 3vw, 32px);
-    width: clamp(340px, 55vw, 520px);
-    height: clamp(300px, 36vw, 380px);
-    max-height: none;
-    max-width: none;
-    object-fit: cover;
-    object-position: center bottom;
-  }
   .doodle { display: none; }
   .cards-grid-3 { grid-template-columns: 1fr 1fr; }
   .slider-track { transform: none !important; flex-direction: column; }
   .dots { display: none; }
   .activities-grid { grid-template-columns: 1fr 1fr; }
   .activities-panel { padding: 44px 24px 36px; }
-  .home-container .cta-section { padding: 30px 0 0; }
-  .cta-content { max-width: 100%; padding: 28px 28px clamp(280px, 36vw, 360px); }
-  .cta-panel .doodle-wheat { display: block; left: auto; right: 24px; transform: none; width: 140px; }
 }
 @media (max-width: 640px) {
-  :root { --cta-h: clamp(760px, 210vw, 880px); --page-x: 20px; }
+  :root { --page-x: 20px; }
   .home-container .feature-banner { min-height: clamp(680px, 100vh, 980px); min-height: clamp(680px, 100svh, 980px); padding: 72px 0 36px; }
   .feature-card { padding: 30px 22px 28px; border-radius: 22px; }
   .home-hero-title { font-size: 26px; }
@@ -387,19 +333,6 @@
     inset: auto;
     height: auto;
   }
-  .cta-content { padding: 24px 22px clamp(420px, 100vw, 460px); }
-  .cta-person {
-    left: 50%;
-    right: auto;
-    width: clamp(280px, 85vw, 480px);
-    height: clamp(340px, 100vw, 460px);
-    max-height: none;
-    max-width: none;
-    transform: translateX(-50%);
-    object-position: center bottom;
-  }
-  .cta-panel .doodle-wheat,
-  .cta-panel .doodle-sprig-cta { display: none; }
 }
 
 .home-container p,

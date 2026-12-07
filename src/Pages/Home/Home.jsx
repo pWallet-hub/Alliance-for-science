@@ -4,7 +4,6 @@ import './Home.css';
 import aboutimage from '../../assets/image/bd-image.jpg';
 import heroBg from '../../assets/image/alliance-image-bg.jpg';
 import audience from '../../assets/image/Audience.jpg';
-import contactPerson from '../../assets/image/Dr.Giles-Oldroyd-holding-BT-Cassava&Non-bt-Cassava.png';
 import { FaBowlFood, FaChevronRight, FaPlay, FaQuoteLeft, FaLeaf } from "react-icons/fa6";
 import { MdOutlineScience } from "react-icons/md";
 import { GrDocumentText } from "react-icons/gr";
@@ -43,24 +42,6 @@ function Bubble({ className = '' }) {
   return (
     <svg className={`doodle ${className}`} viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
       <circle cx="60" cy="60" r="52" /><path d="M30 38C38 28 50 24 64 24" /><path d="M96 70C94 82 88 92 78 98" />
-    </svg>
-  );
-}
-/* Wheat line-art for the contact panel's bottom band */
-function Wheat({ className = '' }) {
-  const ear = (x, y, s = 1) => (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M0 0V70" />
-      <path d="M0 0C-6 -8 -6 -16 0 -22C6 -16 6 -8 0 0Z" />
-      <path d="M0 14C-9 8 -12 0 -10 -8C-2 -6 2 2 0 14Z" /><path d="M0 14C9 8 12 0 10 -8C2 -6 -2 2 0 14Z" />
-      <path d="M0 32C-9 26 -12 18 -10 10C-2 12 2 20 0 32Z" /><path d="M0 32C9 26 12 18 10 10C2 12 -2 20 0 32Z" />
-      <path d="M0 50C-9 44 -12 36 -10 28C-2 30 2 38 0 50Z" /><path d="M0 50C9 44 12 36 10 28C2 30 -2 38 0 50Z" />
-    </g>
-  );
-  return (
-    <svg className={`doodle ${className}`} viewBox="0 0 220 120" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {ear(110, 22, 1.25)}{ear(78, 40)}{ear(142, 40)}{ear(48, 56, .85)}{ear(172, 56, .85)}
-      <path d="M10 116C60 106 160 106 210 116" />
     </svg>
   );
 }
@@ -150,12 +131,6 @@ function Home() {
   const [slide, setSlide] = useState(0);
   const [heroSlide, setHeroSlide] = useState(0);
   const [galIdx, setGalIdx] = useState(0);
-
-  /* While the home page is shown, tell the footer to slide up under the contact card (see Footer.css) */
-  useEffect(() => {
-    document.body.classList.add('cta-overlap-page');
-    return () => document.body.classList.remove('cta-overlap-page');
-  }, []);
 
   const galleryImgs = [
     { src: biocapImage, alt: 'Participants at an Alliance for Science Rwanda event', title: 'Connecting communities and science' },
@@ -515,34 +490,7 @@ function Home() {
         </div>
       </Section>
 
-      {/* 11. QUOTE CTA (straddles the page and the footer) */}
-      <Section className="cta-section" id="contact">
-        <div className="container">
-          <div className="cta-panel">
-            <div className="cta-bg" aria-hidden="true">
-              <img className="cta-bg-photo" src={audience} alt="" loading="lazy" />
-              <div className="cta-bg-tint" />
-              <Wheat className="doodle-wheat" />
-            </div>
-            <Sprig className="doodle-sprig-cta" />
-
-            <div className="cta-content">
-              <span className="cta-eyebrow"><FaLeaf /> Our Voice</span>
-              <FaQuoteLeft className="cta-quote-mark" />
-              <blockquote className="cta-quote">
-                <p>Science communication turns evidence into trust, and trust into food security for every smallholder farmer in Rwanda.</p>
-              </blockquote>
-              <div className="cta-author">
-                <strong>Alliance for Science Rwanda</strong>
-                <small>Science communication · Rwanda</small>
-              </div>
-              <a href="mailto:n.agape@afs-rwanda.org" className="cta-btn">Contact Us Today <ArrowUpRight size={16} /></a>
-            </div>
-
-            <img className="cta-person" src={contactPerson} alt="Speaker at an Alliance for Science Rwanda session" loading="lazy" />
-          </div>
-        </div>
-      </Section>
+      {/* The "Our Voice" quote card now lives in Footer.jsx */}
 
       <button type="button" className={`to-top ${showTop ? 'show' : ''}`} aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
         <ArrowUp size={22} />
