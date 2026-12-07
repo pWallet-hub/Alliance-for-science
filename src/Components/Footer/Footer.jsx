@@ -113,19 +113,12 @@ const Footer = () => {
     { date: 'October, 2021',  title: 'OFAB Rwanda Chapter Launch & Science Media Desk' },
     { date: 'February, 2023', title: 'Media Engagement & Biosafety Awareness Workshop' },
   ];
-  const galleryStrip = [audience, award, eventBg, whyBg, annual, media];
-
+  
   return (
     <div className="site-end">
 
-      {/* GALLERY STRIP on a white background */}
-      <div className="footer-gallery-wrap">
-        <div className="footer-gallery-strip" aria-label="Alliance for Science Rwanda activities">
-          {galleryStrip.map((src, i) => (
-            <figure key={i}><img src={src} alt="" loading="lazy" /></figure>
-          ))}
-        </div>
-      </div>
+   
+      
 
       {/* QUOTE CTA: straddles the page above and the footer below */}
       <section className="cta-section" id="contact">
