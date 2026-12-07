@@ -228,6 +228,13 @@
 .gal-hover-link { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; margin-top: 12px; border-radius: 50%; background: var(--g-deep); color: var(--g-white); transition: transform .2s ease, background .2s ease; }
 .gal-hover-link:hover { transform: translateX(3px); background: var(--g-primary-dark); }
 .g-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: var(--g-accent); color: var(--g-white); display: grid; place-items: center; }
+@media (max-width: 1439px) {
+  .gal-hover-card { right: 8px; bottom: 8px; left: auto; width: min(72%, 280px); padding: 10px 12px; }
+  .gal-hover-card > span { font-size: 10px; }
+  .gal-hover-card h3 { font-size: 14px; line-height: 1.25; }
+  .gal-hover-card p { margin-top: 4px; font-size: 10px; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .gal-hover-link { width: 30px; height: 30px; margin-top: 8px; }
+}
 @media (max-width: 1024px) { .gal-item { flex-basis: calc((100% - 20px) / 2); } }
 @media (prefers-reduced-motion: reduce) { .gal-track { animation: none; } }
 
@@ -245,7 +252,7 @@
 .activity-author small { display: block; font-size: 11.5px; color: var(--g-muted); }
 .activity-author strong { display: block; font-size: 14px; color: var(--g-text); }
 
-/* 9. FAQ */
+
 .faq-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start; }
 .info-card { display: flex; align-items: center; gap: 16px; background: var(--g-white); border: 1px solid var(--g-border); border-radius: var(--r-md); padding: 16px 20px; margin-top: 14px; }
 .info-card small { display: block; font-size: 12px; color: var(--g-muted); }
@@ -256,10 +263,11 @@
 .faq-q svg { color: var(--g-primary); flex-shrink: 0; }
 .faq-a { padding: 0 24px 22px; font-size: 14px; line-height: 1.7; color: var(--g-muted); }
 
-/* 10. EVENTS */
+
 .home-container .events-section { position: relative; overflow: hidden; background: var(--g-soft); padding: 56px 0 20px; }
 .events-section .container { position: relative; z-index: 1; }
-/* pale line-art behind the cards: science communication (microphone, camera, branch) + documentation (notebook, microscope, DNA) */
+
+
 .sci-doodle { position: absolute; z-index: 0; pointer-events: none; color: rgba(12, 80, 136, .15); height: auto; }
 .sci-branch { width: clamp(220px, 24vw, 420px); top: 8px; right: 0; }
 .sci-mic { width: clamp(40px, 3.6vw, 70px); top: 22px; left: 11%; }
@@ -278,9 +286,6 @@
 .event-loc svg { color: var(--g-accent); }
 .event-loc em { font-style: normal; font-weight: 700; color: var(--g-primary); margin-left: auto; }
 
-/* (The "Our Voice" quote card styles now live in Footer.css) */
-
-/* RESPONSIVE */
 @media (max-width: 1024px) {
   .home-container .home-hero { min-height: clamp(500px, 68vh, 660px); padding: 120px 0 100px; }
   .home-container .feature-banner { min-height: clamp(750px, 98vh, 950px); padding: 72px 0 50px; }
