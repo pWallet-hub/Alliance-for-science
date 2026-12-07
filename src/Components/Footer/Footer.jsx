@@ -12,7 +12,7 @@ import { MdOutlineEmail, MdOutlineLocationOn } from "react-icons/md";
 import { FaFacebook, FaInstagram, FaPhoneAlt } from "react-icons/fa";
 import { FaXTwitter, FaQuoteLeft, FaLeaf } from "react-icons/fa6";
 import { ArrowUpRight } from "lucide-react";
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 /* Line-art doodles used on the contact card */
 function Sprig({ className = '' }) {
@@ -42,7 +42,57 @@ function Wheat({ className = '' }) {
   );
 }
 
+/* One quote per page. Edit the text, author and label freely; unknown routes use "default". */
+const PAGE_QUOTES = {
+  '/': {
+    label: 'Our Voice',
+    text: 'Science communication turns evidence into trust, and trust into food security for every smallholder farmer in Rwanda.',
+    author: 'Alliance for Science Rwanda',
+    role: 'Science communication · Rwanda',
+  },
+  '/about': {
+    label: 'Our Story',
+    text: 'We exist to bring evidence-based agricultural science closer to the people it is meant to serve.',
+    author: 'Alliance for Science Rwanda',
+    role: 'Who we are · Rwanda',
+  },
+  '/team': {
+    label: 'Our People',
+    text: 'Behind every trusted message is a team of communicators, scientists and farmers working side by side.',
+    author: 'The AfS Rwanda Team',
+    role: 'Our team · Kigali',
+  },
+  '/news': {
+    label: 'Latest Stories',
+    text: 'When research is documented honestly and shared openly, communities can decide with confidence.',
+    author: 'Alliance for Science Rwanda',
+    role: 'News & media · Rwanda',
+  },
+  '/activities': {
+    label: 'Our Work',
+    text: 'From the laboratory to the field, every stage of research deserves to be seen, understood and explained.',
+    author: 'Alliance for Science Rwanda',
+    role: 'Activities · Rwanda',
+  },
+  '/gallery': {
+    label: 'In Pictures',
+    text: 'Every photograph is evidence that science, when shared, belongs to everyone.',
+    author: 'Alliance for Science Rwanda',
+    role: 'Gallery · Rwanda',
+  },
+  default: {
+    label: 'Our Voice',
+    text: 'Science communication turns evidence into trust, and trust into food security for every smallholder farmer in Rwanda.',
+    author: 'Alliance for Science Rwanda',
+    role: 'Science communication · Rwanda',
+  },
+};
+
 const Footer = () => {
+  const { pathname } = useLocation();
+  const key = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const section = '/' + key.split('/')[1]; /* /news/some-article -> /news */
+  const quote = PAGE_QUOTES[key] || PAGE_QUOTES[section] || PAGE_QUOTES.default;
   const usefulLinks = [
     { label: 'Home',          path: '/' },
     { label: 'About Us',      path: '/about' },
@@ -89,14 +139,14 @@ const Footer = () => {
             <Sprig className="doodle-sprig-cta" />
 
             <div className="cta-content">
-              <span className="cta-eyebrow"><FaLeaf /> Our Voice</span>
+              <span className="cta-eyebrow"><FaLeaf /> {quote.label}</span>
               <FaQuoteLeft className="cta-quote-mark" />
-              <blockquote className="cta-quote">
-                <p>Science communication turns evidence into trust, and trust into food security for every smallholder farmer in Rwanda.</p>
+              <blockquote className="cta-quote" key={key}>
+                <p>{quote.text}</p>
               </blockquote>
               <div className="cta-author">
-                <strong>Alliance for Science Rwanda</strong>
-                <small>Science communication · Rwanda</small>
+                <strong>{quote.author}</strong>
+                <small>{quote.role}</small>
               </div>
               <a href="mailto:n.agape@afs-rwanda.org" className="cta-btn">Contact Us Today <ArrowUpRight size={16} /></a>
             </div>
