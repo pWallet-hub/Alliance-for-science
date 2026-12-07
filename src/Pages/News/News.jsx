@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import { Link } from "react-router-dom";
 import {
   Search, X, Calendar, Clock, ArrowUpRight, ArrowRight, Download, ChevronLeft, ChevronRight,
   Pause, Play, Mail, MapPin, User, MessageSquare, SendHorizonal, CheckCircle2, ArrowUp, Zap,
@@ -272,7 +273,7 @@ export default function News() {
         <div className="nw-wrap nw-topbar__row">
           <span>{today}</span>
           <span className="nw-topbar__links">
-            <a href="https://gallery.afs-rwanda.org/" target="_blank" rel="noopener noreferrer">Media Hub</a>
+            <Link to="/gallery">Media Hub</Link>
             <a href="https://www.ofabrwanda.rw/" target="_blank" rel="noopener noreferrer">OFAB Rwanda</a>
             <a href="https://biocap-rwanda.afs-rwanda.org/" target="_blank" rel="noopener noreferrer">BioCap</a>
           </span>
@@ -499,14 +500,14 @@ export default function News() {
           <section className="nw-media">
             <div className="nw-wrap">
               <Head title="From the Media Hub" Icon={Camera}
-                action={<a className="nw-btn nw-btn--sm nw-btn--light" href="https://gallery.afs-rwanda.org/" target="_blank" rel="noopener noreferrer">Open gallery <ArrowUpRight size={14} /></a>} />
+                action={<Link className="nw-btn nw-btn--sm nw-btn--light" to="/gallery">Open gallery <ArrowUpRight size={14} /></Link>} />
               <div className="nw-media__grid">
                 {MEDIA_TILES.map(([label, id]) => (
-                  <a key={label} className="nw-tile" href="https://gallery.afs-rwanda.org/" target="_blank" rel="noopener noreferrer">
+                  <Link key={label} className="nw-tile" to="/gallery">
                     <Img src={U(id)} alt={label} />
                     <span className="nw-tile__shade" />
                     <span className="nw-tile__label">{label}</span>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -514,35 +515,7 @@ export default function News() {
         </main>
       )}
 
-      {/* ── CONTACT ── */}
-      <section id="contact" className="nw-contact">
-        <div className="nw-wrap nw-contact__grid">
-          <div className="nw-contact__info">
-            <h2>Get in touch with our team</h2>
-            <p>Questions about biotechnology research, media partnerships or stewardship events? Our communication officers are ready to help.</p>
-            <ul>{CONTACT_DETAILS.map(({ Icon, label }) => (<li key={label}><span><Icon size={17} /></span>{label}</li>))}</ul>
-          </div>
-          <div className="nw-contact__card">
-            {submitted ? (
-              <div className="nw-success"><CheckCircle2 size={34} /><h3>Message received</h3><p>Thank you for reaching out. Our communication officer will respond shortly.</p></div>
-            ) : (
-              <form onSubmit={handleSubmit} className="nw-form">
-                <label>Full name
-                  <div className="nw-field"><User size={15} /><input type="text" required value={form.name} placeholder="e.g. Dr. Jean Paul" onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
-                </label>
-                <label>Email address
-                  <div className="nw-field"><Mail size={15} /><input type="email" required value={form.email} placeholder="name@institution.rw" onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
-                </label>
-                <label>Message
-                  <div className="nw-field nw-field--area"><MessageSquare size={15} /><textarea required rows={4} value={form.message} placeholder="How can we assist your research or media publication?" onChange={(e) => setForm({ ...form, message: e.target.value })} /></div>
-                </label>
-                <button type="submit" disabled={sending} className="nw-submit"><SendHorizonal size={15} /> {sending ? "Sending..." : "Submit inquiry"}</button>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-
+      
       {showTop && (
         <button type="button" className="nw-top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}><ArrowUp size={18} /></button>
       )}
