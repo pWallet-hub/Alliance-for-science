@@ -8,6 +8,7 @@
   --cta-h: clamp(300px, 21vw, 460px);        /* total card height */
   --cta-overlap: calc(var(--cta-h) / 2);     /* footer starts at HALF of the card */
   --cta-pop: clamp(50px, 4vw, 100px);        /* how far the person photo rises above the card */
+  --cta-grow: 1rem;                          /* extra height of the person photo (raise for a bigger photo) */
   --cta-page-x: 65px;
   --c-white: #fff; --c-sky: #BEE0FC; --c-soft: #E7F2FC; --c-text: #16324B; --c-primary: #0C5088;
   --c-shadow: 0 12px 32px rgba(12,80,136,.12);
@@ -44,7 +45,7 @@
 /* ═══ QUOTE CTA ═══ */
 .cta-section {
   position: relative; z-index: 10;
-  padding: var(--cta-pop) 0 0;
+  padding: calc(var(--cta-pop) + var(--cta-grow)) 0 0;
   font-family: 'Plus Jakarta Sans', sans-serif;
   background: linear-gradient(180deg, var(--c-soft) 0 calc(100% - var(--cta-overlap)), transparent calc(100% - var(--cta-overlap)) 100%);
 }
@@ -77,7 +78,18 @@
 .cta-author small { font-size: clamp(11px, .75vw, 15px); color: var(--c-sky); }
 .cta-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: var(--cta-yellow); color: var(--c-text); border: 0; border-radius: 999px; padding: clamp(10px, .75vw, 16px) clamp(24px, 1.7vw, 38px); font: 700 clamp(12px, .8vw, 15px) 'Plus Jakarta Sans', sans-serif; text-decoration: none; cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,.18); transition: transform .2s, background .2s; }
 .cta-btn:hover { transform: translateY(-2px); background: #f7e67e; }
-.cta-person { position: absolute; z-index: 2; right: clamp(24px, 4vw, 120px); bottom: 0; height: calc(100% + var(--cta-pop)); width: auto; max-width: 46%; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 14px 18px rgba(0,0,0,.25)); pointer-events: none; }
+.cta-person {
+  position: absolute; z-index: 2;
+  /* the card is 80% wide and centred inside the page margins, so a negative right of 10% of that width
+     moves the photo out to the page edge: its right side sits exactly 65px from the screen edge */
+  right: calc((100vw - 2 * var(--cta-page-x)) * -0.1);
+  bottom: 0;
+  height: calc(100% + var(--cta-pop) + var(--cta-grow));
+  width: auto; max-width: none;
+  object-fit: contain; object-position: bottom right;
+  filter: drop-shadow(0 14px 18px rgba(0,0,0,.25));
+  pointer-events: none;
+}
 
 @media (max-width: 1024px) {
   .site-end { --cta-h: clamp(560px, 60vw, 640px); --cta-page-x: 32px; }
