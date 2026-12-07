@@ -22,8 +22,9 @@
   --shadow-md: 0 12px 32px rgba(12, 80, 136, 0.12);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Left/right margin for the whole page (same token as the About page) */
-  --page-gutter: 10px;
+  /* Left/right margin for content (same values as the About page) */
+  --page-gutter: 65px;
+  --hero-gutter: 10px;
 
   /* Space the navbar takes above the page. The hero is pulled up by this much so its
      photo starts at the very top, behind the floating navbar (like the About page). */
@@ -37,6 +38,8 @@
 }
 
 .team-root {
+  --page-gutter: 65px;
+  --hero-gutter: 10px;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   background-color: var(--g-bg);
   color: var(--g-text);
@@ -53,7 +56,9 @@
   align-items: center;
   justify-content: center;
   min-height: clamp(560px, 68vh, 700px);
-  margin: calc(var(--nav-space) * -1) var(--page-gutter) 0;
+  width: calc(100% - (var(--hero-gutter) * 2));
+  max-width: calc(100% - (var(--hero-gutter) * 2));
+  margin: calc(var(--nav-space) * -1) var(--hero-gutter) 0;
   padding: 130px 24px clamp(80px, 10vh, 120px);
   border-radius: 0 0 16px 16px;
   text-align: center;
@@ -136,7 +141,12 @@
 }
 
 /* ── LIST VIEW ── */
-.team-list-section { max-width: none; margin: 90px auto 80px; padding: 0 10px; }
+.team-list-section {
+  width: calc(100% - (var(--page-gutter) * 2));
+  max-width: calc(100% - (var(--page-gutter) * 2));
+  margin: 90px var(--page-gutter) 80px;
+  padding: 0;
+}
 .team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 16px; }
 .team-card { width: calc((100% - 48px) / 4); }
 .team-card-photo { position: relative; }
@@ -213,7 +223,12 @@
 .team-pagination button.is-active { background: var(--g-primary-dark); border-color: var(--g-primary-dark); color: var(--g-white); }
 
 /* ── DETAIL VIEW ── */
-.team-detail { max-width: 1400px; margin: 60px auto 80px; padding: 0 10px; }
+.team-detail {
+  width: calc(100% - (var(--page-gutter) * 2));
+  max-width: calc(100% - (var(--page-gutter) * 2));
+  margin: 60px var(--page-gutter) 80px;
+  padding: 0;
+}
 .team-back {
   display: inline-flex; align-items: center; gap: 8px;
   background: none; border: 0; cursor: pointer;
@@ -302,6 +317,10 @@
 
 /* ── CTA BANNER + PHOTO STRIP (light band behind the lower half, like the reference) ── */
 .team-bottom {
+  width: calc(100% - (var(--page-gutter) * 2));
+  max-width: calc(100% - (var(--page-gutter) * 2));
+  margin-left: var(--page-gutter);
+  margin-right: var(--page-gutter);
   padding: 0 0 70px;
   background: linear-gradient(180deg, transparent 0 140px, var(--g-border-soft) 140px 100%);
 }
@@ -315,7 +334,7 @@
   border-radius: 28px;
   overflow: hidden;
   background: var(--g-primary-dark);
-  width: calc(100% - 20px);
+  width: 100%;
 }
 .team-banner-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 /* light overlay: photo stays clear, only a soft fade on the left behind the text */
@@ -339,13 +358,14 @@
 }
 .team-banner-btn:hover { transform: translateY(-2px); background: var(--g-white); }
 
-.team-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 0 10px; }
+.team-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 0; }
 .team-strip figure { margin: 0; border-radius: 12px; overflow: hidden; aspect-ratio: 1 / 1.05; background: var(--g-border-soft); }
 .team-strip img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-smooth); }
 .team-strip figure:hover img { transform: scale(1.06); }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
+  .team-root { --page-gutter: 32px; }
   .team-card { width: calc((100% - 16px) / 2); }
   .team-detail-top { grid-template-columns: 1fr; gap: 36px; }
   .team-detail-photo { max-width: 480px; }
@@ -356,7 +376,7 @@
 }
 
 @media (max-width: 640px) {
-  .team-root { --nav-space: 110px; }
+  .team-root { --nav-space: 110px; --page-gutter: 16px; }
   .team-hero { padding: 110px 16px 100px; min-height: clamp(500px, 75svh, 620px); }
   .team-hero-title { font-size: clamp(30px, 8vw, 42px); }
   .team-doodle--right { display: none; }
